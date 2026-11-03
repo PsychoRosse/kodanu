@@ -1,7 +1,7 @@
 use crate::{AssetHandle, AssetServer, GpuMaterial, GpuMesh, Material, Mesh};
 
 use {
-    kodanu_ecs::Resource,
+    clama::Resource,
     std::{collections::HashMap, sync::Arc},
 };
 

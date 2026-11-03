@@ -1,7 +1,7 @@
 use crate::Projection;
 
 use {
-    kodanu_ecs::Component,
+    clama::Component,
     kodanu_math::{Mat4, SurfaceSize},
 };
 

@@ -4,7 +4,6 @@ members = [
     "crates/kodanu",
     "crates/kodanu_app",
     "crates/kodanu_camera",
-    "crates/kodanu_ecs",
     "crates/kodanu_graphics",
     "crates/kodanu_input",
     "crates/kodanu_macros",
@@ -30,6 +29,7 @@ homepage = "https://github.com/raaiden666/kodanu"
 authors = ["raaiden666"]
 
 [workspace.dependencies]
+clama = { git = "https://github.com/PsychoRosse/clama"}
 winit = { version = "0.31.0-beta.3" }
 wgpu = { version = "30.0.1" }
 
@@ -44,22 +44,11 @@ pollster = { version = "1.0.1" }
 bitflags = { version = "2.13.1" }
 thiserror = { version = "2.0.21" }
 
-fs_extra = { version = "1.3.0" }
-glob = { version = "0.3.4" }
-
 raw-window-handle = { version = "0.6.2" }
-
-burn = { version = "0.22", default-features = false,features = [
-    "std",
-    "flex",
-    "autodiff",
-    "optim",
-] }
 
 kodanu = { package = "kodanu", path = "crates/kodanu" }
 kodanu_app = { package = "kodanu_app", path = "crates/kodanu_app" }
 kodanu_camera = { package = "kodanu_camera", path = "crates/kodanu_camera" }
-kodanu_ecs = { package = "kodanu_ecs", path = "crates/kodanu_ecs" }
 kodanu_graphics = { package = "kodanu_graphics", path = "crates/kodanu_graphics" }
 kodanu_input = { package = "kodanu_input", path = "crates/kodanu_input" }
 kodanu_macros = { package = "kodanu_macros", path = "crates/kodanu_macros" }

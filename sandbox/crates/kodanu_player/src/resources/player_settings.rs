@@ -1,4 +1,4 @@
-use kodanu::ecs::Resource;
+use clama::Resource;
 
 #[derive(Resource, Debug, Clone, Copy)]
 pub struct PlayerSettings {

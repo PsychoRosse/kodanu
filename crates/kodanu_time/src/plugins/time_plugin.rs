@@ -1,6 +1,6 @@
 use crate::{Time, TimeDriver};
 
-use kodanu_ecs::{Plugin, Registry, ResMut, Stage};
+use clama::{Plugin, Registry, ResMut, Stage};
 
 pub struct TimePlugin;
 

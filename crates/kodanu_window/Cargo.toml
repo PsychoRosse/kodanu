@@ -7,12 +7,12 @@ edition = "2024"
 path = "src/_lib.rs"
 
 [dependencies]
+clama = { workspace = true }
 winit = { workspace = true }
 raw-window-handle = { workspace = true }
 thiserror = { workspace = true }
 
 kodanu_math = { workspace = true }
-kodanu_ecs = { workspace = true }
 kodanu_macros = { workspace = true }
 
 serde = { workspace = true, features = ["derive"], optional = true }

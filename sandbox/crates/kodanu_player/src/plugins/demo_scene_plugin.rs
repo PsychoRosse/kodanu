@@ -1,5 +1,6 @@
+use clama::{Commands, Plugin, Registry, Stage};
+
 use kodanu::{
-    ecs::{Commands, Plugin, Registry, Stage},
     graphics::{Color, DirectLight, MeshRenderer},
     math::{Quat, Vec3},
     physics::{Collider, RigidBody},

@@ -1,5 +1,5 @@
 use {
-    kodanu_ecs::Resource,
+    clama::Resource,
     std::time::{Duration, Instant},
 };
 

@@ -3,7 +3,7 @@ use crate::rapier3d;
 use crate::{Collider, Hit, QueryExclusions, RigidBody};
 
 pub use {
-    kodanu_ecs::{Query, Read, Res, ResMut, Resource, Write},
+    clama::{Query, Read, Res, ResMut, Resource, Write},
     kodanu_math::{Quat, Vec3},
     kodanu_transform::Transform,
 };

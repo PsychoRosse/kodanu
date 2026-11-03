@@ -19,7 +19,8 @@ all-features = true
 rustdoc-args = ["--document-private-items"]
 
 [dependencies]
-kodanu_ecs = { workspace = true}
+clama = { workspace = true }
+
 kodanu_math = { workspace = true }
 kodanu_transform = { workspace = true }
 kodanu_graphics = { workspace = true }

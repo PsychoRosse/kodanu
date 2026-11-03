@@ -1,4 +1,4 @@
-use kodanu_ecs::Resource;
+use clama::Resource;
 
 #[cfg(feature = "serde")]
 use serde::{Deserialize, Serialize};

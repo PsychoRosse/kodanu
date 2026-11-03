@@ -1,6 +1,6 @@
 use crate::{Color, AssetHandle, Material, Mesh};
 
-use {kodanu_ecs::Component, kodanu_macros::Getters};
+use {clama::Component, kodanu_macros::Getters};
 
 #[derive(Getters, Component, Debug, Clone)]
 pub struct MeshRenderer {

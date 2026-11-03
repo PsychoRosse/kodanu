@@ -1,7 +1,7 @@
 use crate::{Space, TransformError};
 
 use {
-    kodanu_ecs::Component,
+    clama::Component,
     kodanu_math::{Mat4, Quat, Vec3},
 };
 

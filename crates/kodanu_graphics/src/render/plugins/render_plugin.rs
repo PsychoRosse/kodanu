@@ -3,7 +3,7 @@ use crate::{
     MeshUploadPlugin, MsaaViewPlugin, PipelineBuilderPlugin, RendererPlugin,
 };
 
-use kodanu_ecs::{Plugin, Registry};
+use clama::{Plugin, Registry};
 
 pub struct RenderPlugin;
 

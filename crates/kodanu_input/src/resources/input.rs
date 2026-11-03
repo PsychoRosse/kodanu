@@ -1,7 +1,7 @@
 use crate::{ActionMap, Axis, DeviceState};
 
 use {
-    kodanu_ecs::{EventReader, Res, ResMut, Resource},
+    clama::{EventReader, Res, ResMut, Resource},
     kodanu_macros::Getters,
     kodanu_math::{MouseDelta, MousePos, MouseScroll, MouseScrollDelta},
     kodanu_time::Time,

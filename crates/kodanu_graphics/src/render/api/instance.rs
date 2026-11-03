@@ -16,7 +16,7 @@ use wgpu::{
 };
 
 use {
-    kodanu_ecs::{EventReader, ResMut, Resource},
+    clama::{EventReader, ResMut, Resource},
     kodanu_macros::Getters,
     kodanu_math::SurfaceSize,
     std::iter::once,

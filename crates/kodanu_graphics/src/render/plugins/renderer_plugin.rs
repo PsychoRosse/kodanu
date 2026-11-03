@@ -8,7 +8,7 @@ use wgpu::{
     SurfaceTexture as WgpuSurfaceTexture, TextureViewDescriptor as WgpuTextureViewDescriptor,
 };
 
-use kodanu_ecs::{Plugin, Registry, Res, ResMut, Stage};
+use clama::{Plugin, Registry, Res, ResMut, Stage};
 
 pub struct RendererPlugin;
 

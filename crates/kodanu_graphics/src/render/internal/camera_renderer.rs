@@ -2,8 +2,8 @@ use crate::{CameraLayout, CameraUniform, Instance, PipelineLayoutStorage};
 
 use {
     bytemuck::bytes_of,
+    clama::{Commands, EventReader, Query, Read, Res, Resource, Write},
     kodanu_camera::{ActiveCamera, Camera},
-    kodanu_ecs::{Commands, EventReader, Query, Read, Res, Resource, Write},
     kodanu_macros::Getters,
     kodanu_math::Mat4,
     kodanu_math::SurfaceSize,

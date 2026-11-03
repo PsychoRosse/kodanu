@@ -15,7 +15,7 @@ use wgpu::{
     VertexState as WgpuVertexState,
 };
 
-use {kodanu_ecs::Resource, kodanu_macros::Getters};
+use {clama::Resource, kodanu_macros::Getters};
 
 #[derive(Getters, Resource)]
 pub(crate) struct RenderPipeline {

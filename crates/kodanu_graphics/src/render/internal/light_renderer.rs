@@ -11,7 +11,7 @@ use wgpu::util::{BufferInitDescriptor as WgpuBufferInitDescriptor, DeviceExt as 
 
 use {
     bytemuck::bytes_of,
-    kodanu_ecs::{Commands, Query, Read, Res, Resource},
+    clama::{Commands, Query, Read, Res, Resource},
     kodanu_macros::Getters,
 };
 

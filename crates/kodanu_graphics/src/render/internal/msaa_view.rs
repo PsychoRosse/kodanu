@@ -8,7 +8,7 @@ use wgpu::{
 };
 
 use {
-    kodanu_ecs::{Commands, EventReader, Res, ResMut, Resource},
+    clama::{Commands, EventReader, Res, ResMut, Resource},
     kodanu_macros::Getters,
     kodanu_math::SurfaceSize,
 };

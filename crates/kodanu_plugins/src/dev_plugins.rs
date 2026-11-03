@@ -1,5 +1,5 @@
 pub use {
-    kodanu_ecs::{Plugin, Registry},
+    clama::{Plugin, Registry},
     kodanu_graphics::RenderPlugin,
     kodanu_input::InputPlugin,
     kodanu_physics::PhysicsPlugin,

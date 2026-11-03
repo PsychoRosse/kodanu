@@ -4,7 +4,7 @@ use crate::{
 };
 
 use {
-    kodanu_ecs::{Query, Read, Res, ResMut, Resource},
+    clama::{Query, Read, Res, ResMut, Resource},
     kodanu_transform::Transform,
     std::slice::Iter,
 };

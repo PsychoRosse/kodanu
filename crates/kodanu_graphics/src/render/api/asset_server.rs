@@ -5,7 +5,7 @@ use std::{
     collections::HashMap,
 };
 
-use kodanu_ecs::{Query, ResMut, Resource, Write};
+use clama::{Query, ResMut, Resource, Write};
 
 #[derive(Resource, Default)]
 pub struct AssetServer {

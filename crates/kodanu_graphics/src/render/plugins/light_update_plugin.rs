@@ -1,6 +1,6 @@
 use crate::LightRenderer;
 
-use kodanu_ecs::{Plugin, Registry, Stage};
+use clama::{Plugin, Registry, Stage};
 
 pub struct LightUpdatePlugin;
 

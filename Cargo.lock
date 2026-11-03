@@ -255,6 +255,27 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f079e83a288787bcd14a6aea84cee5c87a67c5a3e660c30f557a3d24761b3527"
 
 [[package]]
+name = "clama"
+version = "0.1.0"
+source = "git+https://github.com/PsychoRosse/clama#09db267c8c3540c763acfa68f72d1463ba5bd171"
+dependencies = [
+ "clama-macros",
+ "serde",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "clama-macros"
+version = "0.1.0"
+source = "git+https://github.com/PsychoRosse/clama#09db267c8c3540c763acfa68f72d1463ba5bd171"
+dependencies = [
+ "proc-macro-crate",
+ "proc-macro2",
+ "quote",
+ "syn 2.0.117",
+]
+
+[[package]]
 name = "codespan-reporting"
 version = "0.13.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -859,7 +880,6 @@ version = "0.1.0"
 dependencies = [
  "kodanu_app",
  "kodanu_camera",
- "kodanu_ecs",
  "kodanu_graphics",
  "kodanu_input",
  "kodanu_macros",
@@ -875,7 +895,7 @@ dependencies = [
 name = "kodanu_app"
 version = "0.1.0"
 dependencies = [
- "kodanu_ecs",
+ "clama",
  "kodanu_graphics",
  "kodanu_math",
  "kodanu_plugins",
@@ -888,18 +908,9 @@ dependencies = [
 name = "kodanu_camera"
 version = "1.0.0"
 dependencies = [
- "kodanu_ecs",
+ "clama",
  "kodanu_math",
  "serde",
-]
-
-[[package]]
-name = "kodanu_ecs"
-version = "0.1.0"
-dependencies = [
- "macros",
- "serde",
- "thiserror 2.0.21",
 ]
 
 [[package]]
@@ -908,8 +919,8 @@ version = "0.1.0"
 dependencies = [
  "bitflags",
  "bytemuck",
+ "clama",
  "kodanu_camera",
- "kodanu_ecs",
  "kodanu_macros",
  "kodanu_math",
  "kodanu_transform",
@@ -924,7 +935,7 @@ dependencies = [
 name = "kodanu_input"
 version = "1.0.0"
 dependencies = [
- "kodanu_ecs",
+ "clama",
  "kodanu_macros",
  "kodanu_math",
  "kodanu_time",
@@ -943,7 +954,7 @@ dependencies = [
 name = "kodanu_math"
 version = "1.0.0"
 dependencies = [
- "kodanu_ecs",
+ "clama",
  "serde",
 ]
 
@@ -951,7 +962,7 @@ dependencies = [
 name = "kodanu_physics"
 version = "0.1.0"
 dependencies = [
- "kodanu_ecs",
+ "clama",
  "kodanu_graphics",
  "kodanu_macros",
  "kodanu_math",
@@ -964,6 +975,7 @@ dependencies = [
 name = "kodanu_player"
 version = "0.1.0"
 dependencies = [
+ "clama",
  "kodanu",
 ]
 
@@ -971,8 +983,8 @@ dependencies = [
 name = "kodanu_plugins"
 version = "0.1.0"
 dependencies = [
+ "clama",
  "kodanu_camera",
- "kodanu_ecs",
  "kodanu_graphics",
  "kodanu_input",
  "kodanu_math",
@@ -986,7 +998,7 @@ dependencies = [
 name = "kodanu_time"
 version = "1.0.0"
 dependencies = [
- "kodanu_ecs",
+ "clama",
  "kodanu_macros",
  "serde",
 ]
@@ -995,7 +1007,7 @@ dependencies = [
 name = "kodanu_transform"
 version = "1.0.0"
 dependencies = [
- "kodanu_ecs",
+ "clama",
  "kodanu_math",
  "serde",
  "thiserror 2.0.21",
@@ -1005,7 +1017,7 @@ dependencies = [
 name = "kodanu_window"
 version = "0.1.0"
 dependencies = [
- "kodanu_ecs",
+ "clama",
  "kodanu_macros",
  "kodanu_math",
  "raw-window-handle",
@@ -1080,16 +1092,6 @@ name = "log"
 version = "0.4.34"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f9f8bd3e56ce4dfc153cf470fffbfa98c7620958b312ca5c3a4b8d5181fd13c6"
-
-[[package]]
-name = "macros"
-version = "0.1.0"
-dependencies = [
- "proc-macro-crate",
- "proc-macro2",
- "quote",
- "syn 2.0.117",
-]
 
 [[package]]
 name = "matrixmultiply"

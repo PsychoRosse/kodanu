@@ -1,4 +1,4 @@
-use {kodanu_ecs::Event, kodanu_macros::Getters, kodanu_math::MouseScroll};
+use {clama::Event, kodanu_macros::Getters, kodanu_math::MouseScroll};
 
 #[cfg(feature = "serde")]
 use serde::{Deserialize, Serialize};

@@ -2,7 +2,6 @@ use crate::{ActivePlayer, PlayerSettings, PlayerState, Velocity};
 
 use kodanu::{
     camera::{ActiveCamera, Camera, CameraSettings, CameraState},
-    ecs::{Commands, Plugin, Query, Read, Registry, Res, Stage, With, Write},
     input::{Axis, Input},
     math::{Quat, Vec3},
     physics::{Collider, PhysicsWorld, RigidBody},
@@ -10,6 +9,8 @@ use kodanu::{
     transform::Transform,
     window::Key,
 };
+
+use clama::{Commands, Plugin, Query, Read, Registry, Res, Stage, With, Write};
 
 pub struct PlayerPlugin;
 

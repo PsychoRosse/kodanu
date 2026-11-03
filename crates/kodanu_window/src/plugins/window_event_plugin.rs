@@ -1,7 +1,7 @@
 use crate::{Closing, KeyboardEvent, MouseEvent, MouseWheelEvent, Redrawing};
 
 pub use {
-    kodanu_ecs::{EventBuffer, Plugin, Registry},
+    clama::{EventBuffer, Plugin, Registry},
     kodanu_math::{MousePos, SurfaceSize},
 };
 

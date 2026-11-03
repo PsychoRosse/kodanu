@@ -1,7 +1,7 @@
 use crate::Transform;
 
 use {
-    kodanu_ecs::Component,
+    clama::Component,
     kodanu_math::{Mat4, Vec3},
 };
 

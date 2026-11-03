@@ -1,9 +1,6 @@
 use crate::Color;
 
-use {
-    kodanu_macros::Getters,
-    {kodanu_ecs::Component, kodanu_math::Vec3},
-};
+use {clama::Component, kodanu_macros::Getters, kodanu_math::Vec3};
 
 #[derive(Getters, Component, Debug, Clone, Copy, PartialEq, PartialOrd)]
 pub struct DirectLight {

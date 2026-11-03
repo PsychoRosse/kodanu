@@ -6,7 +6,7 @@ use crate::{
 };
 
 use {
-    kodanu_ecs::{Commands, Res, ResMut, Resource},
+    clama::{Commands, Res, ResMut, Resource},
     std::any::TypeId,
 };
 

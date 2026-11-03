@@ -1,6 +1,6 @@
 use crate::rapier3d;
 
-use {kodanu_ecs::Component, kodanu_macros::Getters, kodanu_transform::Transform};
+use {clama::Component, kodanu_macros::Getters, kodanu_transform::Transform};
 
 #[cfg(feature = "serde")]
 use serde::{Deserialize, Serialize};

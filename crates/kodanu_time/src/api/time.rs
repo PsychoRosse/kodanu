@@ -1,4 +1,4 @@
-use {kodanu_ecs::Resource, kodanu_macros::Getters};
+use {clama::Resource, kodanu_macros::Getters};
 
 #[cfg(feature = "serde")]
 use serde::{Deserialize, Serialize};

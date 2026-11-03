@@ -1,6 +1,6 @@
 use crate::{Key, KeyStatus};
 
-use {kodanu_ecs::Event, kodanu_macros::Getters};
+use {clama::Event, kodanu_macros::Getters};
 
 #[cfg(feature = "serde")]
 use serde::{Deserialize, Serialize};

@@ -7,10 +7,10 @@ edition = "2024"
 path = "src/_lib.rs"
 
 [dependencies]
+clama = { workspace = true }
 rapier3d = { workspace = true }
 
 kodanu_math = { workspace = true }
-kodanu_ecs = { workspace = true }
 kodanu_transform = { workspace = true }
 kodanu_graphics = { workspace = true }
 kodanu_macros = { workspace = true }

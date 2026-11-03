@@ -1,4 +1,4 @@
-use kodanu::{ecs::Component, math::Vec3};
+use {clama::Component, kodanu::math::Vec3};
 
 #[derive(Component, Default, Debug, Clone, Copy, PartialEq, PartialOrd)]
 pub struct Velocity {

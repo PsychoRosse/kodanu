@@ -19,7 +19,7 @@ all-features = true
 rustdoc-args = ["--document-private-items"]
 
 [dependencies]
-kodanu_ecs = { workspace = true }
+clama = { workspace = true }
 
 serde = { workspace = true, features = ["derive"], optional = true }
 
