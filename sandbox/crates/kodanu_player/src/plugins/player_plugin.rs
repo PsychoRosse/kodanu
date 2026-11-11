@@ -38,24 +38,59 @@ fn player_move_system(
     for (transform, velocity, state) in query {
         let delta = time.delta();
 
-        let forward = Vec3::new(transform.forward().x, 0.0, transform.forward().z);
-        let left = Vec3::new(transform.left().x, 0.0, transform.left().z);
+        let (Ok(forward), Ok(left)) = (transform.forward(), transform.left()) else {
+            continue;
+        };
 
-        let direction = (forward * input.axis(Axis::MoveY) + left * input.axis(Axis::MoveX))
-            .try_normalize()
-            .unwrap_or(Vec3::ZERO);
+        let (Ok(forward), Ok(left)) = (
+            Vec3::new(forward.x(), 0.0, forward.z()),
+            Vec3::new(left.x(), 0.0, left.z()),
+        ) else {
+            continue;
+        };
+
+        let (Ok(forward_step), Ok(left_step)) = (
+            forward * input.axis(Axis::MoveY),
+            left * input.axis(Axis::MoveX),
+        ) else {
+            continue;
+        };
+
+        let Ok(combined) = forward_step + left_step else {
+            continue;
+        };
+
+        let direction = combined.normalize().unwrap_or(Vec3::ZERO);
 
         let smoth_factor = (-settings.smooth_factor * delta).exp();
-        let target_velocity = direction * settings.speed;
+        let Ok(target_velocity) = direction * settings.speed else {
+            continue;
+        };
 
-        velocity.linear.x += (target_velocity.x - velocity.linear.x) * smoth_factor;
-        velocity.linear.z += (target_velocity.z - velocity.linear.z) * smoth_factor;
+        let linear = velocity.linear;
+        let x = linear.x() + (target_velocity.x() - linear.x()) * smoth_factor;
+        let z = linear.z() + (target_velocity.z() - linear.z()) * smoth_factor;
 
-        if input.key_pressed(Key::Space) && state.is_ground() {
-            velocity.linear.y = (2.0 * Velocity::BASE_GRAVITY * settings.jump_height).sqrt();
-        }
+        let y = if input.key_pressed(Key::Space) && state.is_ground() {
+            (2.0 * Velocity::BASE_GRAVITY * settings.jump_height).sqrt()
+        } else {
+            linear.y()
+        };
 
-        transform.position += velocity.linear * delta;
+        let Ok(linear) = Vec3::new(x, y, z) else {
+            continue;
+        };
+
+        let Ok(displacement) = linear * delta else {
+            continue;
+        };
+
+        let Ok(position) = transform.position + displacement else {
+            continue;
+        };
+
+        velocity.linear = linear;
+        transform.position = position;
     }
 }
 
@@ -85,14 +120,18 @@ fn player_ground_check_system(
                 Some(&[rigid_body]),
             )
             .is_some()
-            && velocity.linear.y <= 0.0;
+            && velocity.linear.y() <= 0.0;
 
-        if grounded {
+        let y = if grounded {
             state.set(true);
-            velocity.linear.y = 0.0;
+            0.0
         } else {
             state.set(false);
-            velocity.linear.y -= Velocity::BASE_GRAVITY * time.delta();
+            velocity.linear.y() - Velocity::BASE_GRAVITY * time.delta()
+        };
+
+        if let Ok(linear) = Vec3::new(velocity.linear.x(), y, velocity.linear.z()) {
+            velocity.linear = linear;
         }
     }
 }
@@ -113,13 +152,28 @@ fn first_person_camera_system(
             .pitch
             .clamp(CameraState::MIN_PITCH, CameraState::MAX_PITCH);
 
-        transform.rotation = Quat::from_rotation_y(state.yaw) * Quat::from_rotation_x(state.pitch);
+        let (Ok(yaw), Ok(pitch)) = (
+            Quat::from_rotation_y(state.yaw),
+            Quat::from_rotation_x(state.pitch),
+        ) else {
+            continue;
+        };
+
+        let Ok(rotation) = yaw * pitch else {
+            continue;
+        };
+
+        transform.rotation = rotation;
     }
 }
 
 fn player_startup_system(commands: Commands) {
+    let Ok(position) = Vec3::new(0.0, 10.0, 0.0) else {
+        return;
+    };
+
     commands.spawn((
-        Transform::from_position(Vec3::new(0.0, 10.0, 0.0)),
+        Transform::from_position(position),
         Camera::default(),
         CameraState::default(),
         PlayerState::default(),

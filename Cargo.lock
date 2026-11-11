@@ -257,11 +257,34 @@ checksum = "f079e83a288787bcd14a6aea84cee5c87a67c5a3e660c30f557a3d24761b3527"
 [[package]]
 name = "clama"
 version = "0.1.0"
-source = "git+https://github.com/PsychoRosse/clama#09db267c8c3540c763acfa68f72d1463ba5bd171"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "49dba1c42e414246dee085a6fd4618acd98bd7043b3b766add126a2ccbf42ed9"
 dependencies = [
- "clama-macros",
+ "clama-macros 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
  "serde",
  "thiserror 2.0.21",
+]
+
+[[package]]
+name = "clama"
+version = "0.1.0"
+source = "git+https://github.com/PsychoRosse/clama#09db267c8c3540c763acfa68f72d1463ba5bd171"
+dependencies = [
+ "clama-macros 0.1.0 (git+https://github.com/PsychoRosse/clama)",
+ "serde",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "clama-macros"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d86f1f0e02b07255284b4ee222403321652eacf5ddb7538fb3cb57023ca1f70c"
+dependencies = [
+ "proc-macro-crate",
+ "proc-macro2",
+ "quote",
+ "syn 2.0.117",
 ]
 
 [[package]]
@@ -883,24 +906,24 @@ dependencies = [
  "kodanu_graphics",
  "kodanu_input",
  "kodanu_macros",
- "kodanu_math",
  "kodanu_physics",
  "kodanu_plugins",
  "kodanu_time",
  "kodanu_transform",
  "kodanu_window",
+ "plam",
 ]
 
 [[package]]
 name = "kodanu_app"
 version = "0.1.0"
 dependencies = [
- "clama",
+ "clama 0.1.0 (git+https://github.com/PsychoRosse/clama)",
  "kodanu_graphics",
- "kodanu_math",
  "kodanu_plugins",
  "kodanu_time",
  "kodanu_window",
+ "plam",
  "pollster",
 ]
 
@@ -908,8 +931,8 @@ dependencies = [
 name = "kodanu_camera"
 version = "1.0.0"
 dependencies = [
- "clama",
- "kodanu_math",
+ "clama 0.1.0 (git+https://github.com/PsychoRosse/clama)",
+ "plam",
  "serde",
 ]
 
@@ -919,12 +942,12 @@ version = "0.1.0"
 dependencies = [
  "bitflags",
  "bytemuck",
- "clama",
+ "clama 0.1.0 (git+https://github.com/PsychoRosse/clama)",
  "kodanu_camera",
  "kodanu_macros",
- "kodanu_math",
  "kodanu_transform",
  "kodanu_window",
+ "plam",
  "pollster",
  "serde",
  "thiserror 2.0.21",
@@ -935,11 +958,11 @@ dependencies = [
 name = "kodanu_input"
 version = "1.0.0"
 dependencies = [
- "clama",
+ "clama 0.1.0 (git+https://github.com/PsychoRosse/clama)",
  "kodanu_macros",
- "kodanu_math",
  "kodanu_time",
  "kodanu_window",
+ "plam",
  "serde",
 ]
 
@@ -951,22 +974,14 @@ dependencies = [
 ]
 
 [[package]]
-name = "kodanu_math"
-version = "1.0.0"
-dependencies = [
- "clama",
- "serde",
-]
-
-[[package]]
 name = "kodanu_physics"
 version = "0.1.0"
 dependencies = [
- "clama",
+ "clama 0.1.0 (git+https://github.com/PsychoRosse/clama)",
  "kodanu_graphics",
  "kodanu_macros",
- "kodanu_math",
  "kodanu_transform",
+ "plam",
  "rapier3d",
  "serde",
 ]
@@ -975,7 +990,7 @@ dependencies = [
 name = "kodanu_player"
 version = "0.1.0"
 dependencies = [
- "clama",
+ "clama 0.1.0 (git+https://github.com/PsychoRosse/clama)",
  "kodanu",
 ]
 
@@ -983,22 +998,22 @@ dependencies = [
 name = "kodanu_plugins"
 version = "0.1.0"
 dependencies = [
- "clama",
+ "clama 0.1.0 (git+https://github.com/PsychoRosse/clama)",
  "kodanu_camera",
  "kodanu_graphics",
  "kodanu_input",
- "kodanu_math",
  "kodanu_physics",
  "kodanu_time",
  "kodanu_transform",
  "kodanu_window",
+ "plam",
 ]
 
 [[package]]
 name = "kodanu_time"
 version = "1.0.0"
 dependencies = [
- "clama",
+ "clama 0.1.0 (git+https://github.com/PsychoRosse/clama)",
  "kodanu_macros",
  "serde",
 ]
@@ -1007,8 +1022,8 @@ dependencies = [
 name = "kodanu_transform"
 version = "1.0.0"
 dependencies = [
- "clama",
- "kodanu_math",
+ "clama 0.1.0 (git+https://github.com/PsychoRosse/clama)",
+ "plam",
  "serde",
  "thiserror 2.0.21",
 ]
@@ -1017,9 +1032,9 @@ dependencies = [
 name = "kodanu_window"
 version = "0.1.0"
 dependencies = [
- "clama",
+ "clama 0.1.0 (git+https://github.com/PsychoRosse/clama)",
  "kodanu_macros",
- "kodanu_math",
+ "plam",
  "raw-window-handle",
  "serde",
  "thiserror 2.0.21",
@@ -1556,6 +1571,16 @@ name = "plain"
 version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b4596b6d070b27117e987119b4dac604f3c58cfb0b191112e24771b2faeac1a6"
+
+[[package]]
+name = "plam"
+version = "1.0.0"
+source = "git+https://github.com/PsychoRosse/plam#2d3d6535841700063e4d2e6a0dee6858582ca2cc"
+dependencies = [
+ "clama 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "serde",
+ "thiserror 2.0.21",
+]
 
 [[package]]
 name = "polling"

@@ -84,7 +84,7 @@ Keeping these primitives separate makes them reusable across rendering, physics,
 | `kodanu_window` | Window integration |
 | `kodanu_time` | Time management and scheduling |
 | `kodanu_physics` | Physics integration with `rapier3d` |
-| `kodanu_math` | Vectors, matrices, and quaternions |
+| `plam` | Vectors, matrices, and quaternions |
 | `kodanu_transform` | Transform components |
 | `kodanu_ai` | Machine learning integration |
 | `kodanu_macros` | Derive macros |

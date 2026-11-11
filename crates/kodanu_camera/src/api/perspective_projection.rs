@@ -1,4 +1,4 @@
-use kodanu_math::Mat4;
+use plam::{Mat4, Mat4Error};
 
 #[cfg(feature = "serde")]
 use serde::{Deserialize, Serialize};
@@ -35,8 +35,7 @@ impl PerspectiveProjection {
         self.aspect = aspect;
     }
 
-    #[must_use]
-    pub fn projection_matrix(&self) -> Mat4 {
+    pub fn projection_matrix(&self) -> Result<Mat4, Mat4Error> {
         Mat4::perspective_rh(self.fov, self.aspect, self.near, self.far)
     }
 

@@ -4,7 +4,7 @@ use crate::{Collider, Hit, QueryExclusions, RigidBody};
 
 pub use {
     clama::{Query, Read, Res, ResMut, Resource, Write},
-    kodanu_math::{Quat, Vec3},
+    plam::{Quat, Vec3},
     kodanu_transform::Transform,
 };
 
@@ -19,7 +19,7 @@ pub struct PhysicsWorld {
 
 impl PhysicsWorld {
     pub fn set_gravity(&mut self, gravity: Vec3) {
-        self.physics.gravity = rapier3d::Vec3::new(gravity.x, gravity.y, gravity.z);
+        self.physics.gravity = rapier3d::Vec3::new(gravity.x(), gravity.y(), gravity.z());
     }
 
     pub fn remove_rigid_body(&mut self, body: &mut RigidBody) {
@@ -53,7 +53,7 @@ impl PhysicsWorld {
         }
 
         let direction = Self::normalized_direction(direction)?;
-        let origin = rapier3d::Vector::new(origin.x, origin.y, origin.z);
+        let origin = rapier3d::Vector::new(origin.x(), origin.y(), origin.z());
         let ray = rapier3d::Ray::new(origin, direction);
 
         let exclusions = QueryExclusions {
@@ -81,8 +81,8 @@ impl PhysicsWorld {
         let normal = intersection.normal;
 
         Some(Hit::new(
-            Vec3::new(point.x, point.y, point.z),
-            Vec3::new(normal.x, normal.y, normal.z),
+            Vec3::new(point.x, point.y, point.z).ok()?,
+            Vec3::new(normal.x, normal.y, normal.z).ok()?,
             intersection.time_of_impact,
         ))
     }
@@ -110,7 +110,7 @@ impl PhysicsWorld {
         let shape = rapier3d::Ball::new(radius);
 
         let shape_position = rapier3d::Pose3::from_parts(
-            rapier3d::Vector::new(origin.x, origin.y, origin.z),
+            rapier3d::Vector::new(origin.x(), origin.y(), origin.z()),
             rapier3d::Rot3::from_xyzw(0.0, 0.0, 0.0, 1.0),
         );
 
@@ -148,12 +148,14 @@ impl PhysicsWorld {
                 intersection.witness1.x,
                 intersection.witness1.y,
                 intersection.witness1.z,
-            ),
+            )
+            .ok()?,
             Vec3::new(
                 intersection.normal1.x,
                 intersection.normal1.y,
                 intersection.normal1.z,
-            ),
+            )
+            .ok()?,
             intersection.time_of_impact,
         ))
     }
@@ -165,7 +167,7 @@ impl PhysicsWorld {
             return None;
         }
 
-        let length_squared = direction.length_squared();
+        let length_squared = direction.length_squared().ok()?;
 
         if length_squared <= f32::EPSILON {
             return None;
@@ -174,9 +176,9 @@ impl PhysicsWorld {
         let inv_length = length_squared.sqrt().recip();
 
         Some(rapier3d::Vector::new(
-            direction.x * inv_length,
-            direction.y * inv_length,
-            direction.z * inv_length,
+            direction.x() * inv_length,
+            direction.y() * inv_length,
+            direction.z() * inv_length,
         ))
     }
 }
@@ -208,11 +210,11 @@ impl PhysicsWorld {
                 continue;
             }
 
-            rigid_body.set_handle(Some(
-                world
-                    .physics
-                    .insert_body(rigid_body.builder(transform).build()),
-            ));
+            let Some(builder) = rigid_body.builder(transform) else {
+                continue;
+            };
+
+            rigid_body.set_handle(Some(world.physics.insert_body(builder.build())));
         }
     }
 
@@ -235,7 +237,7 @@ impl PhysicsWorld {
 
             let position = body.position();
 
-            transform.set_position_and_rotation(
+            let (Ok(position), Ok(rotation)) = (
                 Vec3::new(
                     position.translation.x,
                     position.translation.y,
@@ -247,7 +249,11 @@ impl PhysicsWorld {
                     position.rotation.z,
                     position.rotation.w,
                 ),
-            );
+            ) else {
+                continue;
+            };
+
+            transform.set_position_and_rotation(position, rotation);
         }
     }
 
@@ -270,15 +276,15 @@ impl PhysicsWorld {
 
             body.set_next_kinematic_position(rapier3d::Pose3::from_parts(
                 rapier3d::Vec3::new(
-                    transform.position.x,
-                    transform.position.y,
-                    transform.position.z,
+                    transform.position.x(),
+                    transform.position.y(),
+                    transform.position.z(),
                 ),
                 rapier3d::Rot3::from_xyzw(
-                    transform.rotation.x,
-                    transform.rotation.y,
-                    transform.rotation.z,
-                    transform.rotation.w,
+                    transform.rotation.x(),
+                    transform.rotation.y(),
+                    transform.rotation.z(),
+                    transform.rotation.w(),
                 ),
             ));
         }

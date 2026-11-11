@@ -10,7 +10,7 @@ use wgpu::{
 use {
     clama::{Commands, EventReader, Res, ResMut, Resource},
     kodanu_macros::Getters,
-    kodanu_math::SurfaceSize,
+    plam::SurfaceSize,
 };
 
 #[derive(Getters, Resource)]

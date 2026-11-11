@@ -10,7 +10,7 @@ path = "src/_lib.rs"
 clama = { workspace = true }
 rapier3d = { workspace = true }
 
-kodanu_math = { workspace = true }
+plam = { workspace = true }
 kodanu_transform = { workspace = true }
 kodanu_graphics = { workspace = true }
 kodanu_macros = { workspace = true }

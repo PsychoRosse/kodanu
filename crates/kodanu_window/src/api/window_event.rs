@@ -1,19 +1,19 @@
 use crate::{KeyboardEvent, MouseEvent, MouseWheelEvent};
 
-use kodanu_math::{MousePos, SurfaceSize};
+use plam::{MousePosition, SurfaceSize};
 
 #[cfg(feature = "serde")]
 use serde::{Deserialize, Serialize};
 
 #[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
-#[derive(Debug, Clone, Copy, PartialEq, PartialOrd)]
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub enum WindowEvent {
     CloseRequested,
     RedrawRequested,
     SurfaceResized(SurfaceSize),
     KeyboardInput(KeyboardEvent),
     MouseInput(MouseEvent),
-    PointerMoved(MousePos),
+    PointerMoved(MousePosition),
     MouseWheel(MouseWheelEvent),
     Unknown,
 }

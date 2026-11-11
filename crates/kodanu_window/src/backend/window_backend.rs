@@ -1,7 +1,7 @@
 use crate::{SurfaceTarget, WindowFrontend, WindowHandle, WindowHandlerError, winit};
 
 use {
-    kodanu_math::SurfaceSize,
+    plam::SurfaceSize,
     raw_window_handle::{HasDisplayHandle, HasWindowHandle},
 };
 

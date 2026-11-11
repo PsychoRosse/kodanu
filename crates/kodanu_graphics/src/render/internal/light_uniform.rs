@@ -2,7 +2,7 @@ use crate::Color;
 
 use {
     bytemuck::{Pod, Zeroable},
-    kodanu_math::Vec3,
+    plam::Vec3,
 };
 
 #[repr(C)]
@@ -16,7 +16,7 @@ pub(crate) struct LightUniform {
 impl Default for LightUniform {
     #[inline]
     fn default() -> Self {
-        Self::new(Vec3::new(0.0, 0.0, 0.0), 1.0, Color::WHITE)
+        Self::new(Vec3::ZERO, 1.0, Color::WHITE)
     }
 }
 

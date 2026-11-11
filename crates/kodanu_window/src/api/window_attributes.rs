@@ -1,12 +1,12 @@
 use crate::winit;
 
-use {kodanu_macros::Getters, kodanu_math::WindowSize};
+use {kodanu_macros::Getters, plam::WindowSize};
 
 #[cfg(feature = "serde")]
 use serde::{Deserialize, Serialize};
 
 #[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
-#[derive(Getters, Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
+#[derive(Getters, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct WindowAttributes {
     #[getter(str)]
     title: &'static str,

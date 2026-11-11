@@ -5,8 +5,8 @@ use {
     clama::{Commands, EventReader, Query, Read, Res, Resource, Write},
     kodanu_camera::{ActiveCamera, Camera},
     kodanu_macros::Getters,
-    kodanu_math::Mat4,
-    kodanu_math::SurfaceSize,
+    plam::Mat4,
+    plam::SurfaceSize,
     kodanu_transform::Transform,
 };
 
@@ -71,10 +71,15 @@ impl CameraRenderer {
                 camera.set_aspect_from_surface(*event);
             }
 
-            render.update(
-                instance.queue(),
-                camera.view_projection_matrix(transform.unchecked_inverse_matrix()),
-            );
+            let Ok(view) = transform.inverse_matrix() else {
+                continue;
+            };
+
+            let Ok(view_projection) = camera.view_projection_matrix(view) else {
+                continue;
+            };
+
+            render.update(instance.queue(), view_projection);
         }
     }
 }

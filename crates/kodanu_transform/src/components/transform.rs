@@ -2,7 +2,7 @@ use crate::{Space, TransformError};
 
 use {
     clama::Component,
-    kodanu_math::{Mat4, Quat, Vec3},
+    plam::{Mat4, Quat, Vec3},
 };
 
 #[cfg(feature = "serde")]
@@ -38,7 +38,7 @@ impl Transform {
             return None;
         }
 
-        let rotation = rotation.try_normalize()?;
+        let rotation = rotation.normalize().ok()?;
 
         Some(Self {
             position,
@@ -50,43 +50,38 @@ impl Transform {
 
 impl Transform {
     #[inline]
-    #[must_use]
-    pub fn matrix_from_scale_rotation_translation(&self) -> Mat4 {
-        Mat4::from_scale_rotation_translation(self.scale, self.rotation, self.position)
+    pub fn matrix_from_scale_rotation_translation(&self) -> Result<Mat4, TransformError> {
+        Ok(Mat4::from_scale_rotation_translation(
+            self.scale,
+            self.rotation,
+            self.position,
+        )?)
     }
 
     #[inline]
-    #[must_use]
-    pub fn unchecked_inverse_matrix(&self) -> Mat4 {
-        self.matrix_from_scale_rotation_translation().inverse()
+    pub fn inverse_matrix(&self) -> Result<Mat4, TransformError> {
+        Ok(self.matrix_from_scale_rotation_translation()?.inverse()?)
     }
 
     #[inline]
-    #[must_use]
     pub fn try_inverse_matrix(&self) -> Option<Mat4> {
-        self.matrix_from_scale_rotation_translation().try_inverse()
+        self.inverse_matrix().ok()
     }
 
     #[inline]
-    #[must_use]
-    pub fn transform_point(&self, point: Vec3) -> Vec3 {
-        self.position + self.rotation * (point * self.scale)
+    pub fn transform_point(&self, point: Vec3) -> Result<Vec3, TransformError> {
+        let scaled = (point * self.scale)?;
+        let rotated = self.rotation.rotate_vec3(scaled)?;
+
+        Ok((self.position + rotated)?)
     }
 
     #[inline]
-    #[must_use]
     pub fn try_transform_point(&self, point: Vec3) -> Option<Vec3> {
-        if !point.is_finite() {
-            return None;
-        }
-
-        let result = self.transform_point(point);
-
-        result.is_finite().then_some(result)
+        self.transform_point(point).ok()
     }
 
     #[inline]
-    #[must_use]
     pub const fn try_set_position(&mut self, position: Vec3) -> bool {
         if !position.is_finite() {
             return false;
@@ -98,9 +93,8 @@ impl Transform {
     }
 
     #[inline]
-    #[must_use]
     pub fn try_set_rotation(&mut self, rotation: Quat) -> bool {
-        let Some(rotation) = rotation.try_normalize() else {
+        let Ok(rotation) = rotation.normalize() else {
             return false;
         };
 
@@ -116,13 +110,12 @@ impl Transform {
     }
 
     #[inline]
-    #[must_use]
     pub fn try_set_position_and_rotation(&mut self, position: Vec3, rotation: Quat) -> bool {
         if !position.is_finite() || !rotation.is_finite() {
             return false;
         }
 
-        let Some(rotation) = rotation.try_normalize() else {
+        let Ok(rotation) = rotation.normalize() else {
             return false;
         };
 
@@ -132,7 +125,6 @@ impl Transform {
     }
 
     #[inline]
-    #[must_use]
     pub const fn try_set_scale(&mut self, scale: Vec3) -> bool {
         if !scale.is_finite() {
             return false;
@@ -146,103 +138,70 @@ impl Transform {
 
 impl Transform {
     #[inline]
-    #[must_use]
-    pub fn forward(&self) -> Vec3 {
-        self.rotation * Vec3::FORWARD
+    pub fn forward(&self) -> Result<Vec3, TransformError> {
+        Ok(self.rotation.rotate_vec3(Vec3::FORWARD)?)
     }
 
     #[inline]
-    #[must_use]
     pub fn try_forward(&self) -> Option<Vec3> {
-        let rotation = self.rotation.try_normalize()?;
-        let forward = rotation * Vec3::FORWARD;
-
-        forward.is_finite().then_some(forward)
+        self.forward().ok()
     }
 
     #[inline]
-    #[must_use]
-    pub fn backward(&self) -> Vec3 {
-        self.rotation * Vec3::BACKWARD
+    pub fn backward(&self) -> Result<Vec3, TransformError> {
+        Ok(self.rotation.rotate_vec3(Vec3::BACKWARD)?)
     }
 
     #[inline]
-    #[must_use]
     pub fn try_backward(&self) -> Option<Vec3> {
-        let rotation = self.rotation.try_normalize()?;
-        let backward = rotation * Vec3::BACKWARD;
-
-        backward.is_finite().then_some(backward)
+        self.backward().ok()
     }
 
     #[inline]
-    #[must_use]
-    pub fn right(&self) -> Vec3 {
-        self.rotation * Vec3::RIGHT
+    pub fn right(&self) -> Result<Vec3, TransformError> {
+        Ok(self.rotation.rotate_vec3(Vec3::RIGHT)?)
     }
 
     #[inline]
-    #[must_use]
     pub fn try_right(&self) -> Option<Vec3> {
-        let rotation = self.rotation.try_normalize()?;
-        let right = rotation * Vec3::RIGHT;
-
-        right.is_finite().then_some(right)
+        self.right().ok()
     }
 
     #[inline]
-    #[must_use]
-    pub fn left(&self) -> Vec3 {
-        self.rotation * Vec3::LEFT
+    pub fn left(&self) -> Result<Vec3, TransformError> {
+        Ok(self.rotation.rotate_vec3(Vec3::LEFT)?)
     }
 
     #[inline]
-    #[must_use]
     pub fn try_left(&self) -> Option<Vec3> {
-        let rotation = self.rotation.try_normalize()?;
-        let left = rotation * Vec3::LEFT;
-
-        left.is_finite().then_some(left)
+        self.left().ok()
     }
 
     #[inline]
-    #[must_use]
-    pub fn up(&self) -> Vec3 {
-        self.rotation * Vec3::UP
+    pub fn up(&self) -> Result<Vec3, TransformError> {
+        Ok(self.rotation.rotate_vec3(Vec3::UP)?)
     }
 
     #[inline]
-    #[must_use]
     pub fn try_up(&self) -> Option<Vec3> {
-        let rotation = self.rotation.try_normalize()?;
-        let up = rotation * Vec3::UP;
-
-        up.is_finite().then_some(up)
+        self.up().ok()
     }
 
     #[inline]
-    #[must_use]
-    pub fn down(&self) -> Vec3 {
-        self.rotation * Vec3::DOWN
+    pub fn down(&self) -> Result<Vec3, TransformError> {
+        Ok(self.rotation.rotate_vec3(Vec3::DOWN)?)
     }
 
     #[inline]
-    #[must_use]
     pub fn try_down(&self) -> Option<Vec3> {
-        let rotation = self.rotation.try_normalize()?;
-        let down = rotation * Vec3::DOWN;
-
-        down.is_finite().then_some(down)
+        self.down().ok()
     }
 }
 
 impl Transform {
     #[inline]
-    pub fn translate(&mut self, translation: Vec3, space: Space) {
-        match space {
-            Space::Global => self.position += translation,
-            Space::Local => self.position += self.rotation * translation,
-        }
+    pub fn translate(&mut self, translation: Vec3, space: Space) -> Result<(), TransformError> {
+        self.try_translate(translation, space)
     }
 
     #[inline]
@@ -252,13 +211,13 @@ impl Transform {
         }
 
         let position = match space {
-            Space::Global => self.position + translation,
+            Space::Global => (self.position + translation)?,
             Space::Local => {
-                let Some(rotation) = self.rotation.try_normalize() else {
+                let Ok(rotation) = self.rotation.normalize() else {
                     return Err(TransformError::InvalidRotation);
                 };
 
-                self.position + rotation * translation
+                (self.position + rotation.rotate_vec3(translation)?)?
             }
         };
 
@@ -272,13 +231,8 @@ impl Transform {
     }
 
     #[inline]
-    pub fn rotate(&mut self, axis: Vec3, angle: f32, space: Space) {
-        match space {
-            Space::Global => {
-                self.rotation = Quat::from_axis_angle(axis.normalize(), angle) * self.rotation
-            }
-            Space::Local => self.rotation *= Quat::from_axis_angle(axis.normalize(), angle),
-        }
+    pub fn rotate(&mut self, axis: Vec3, angle: f32, space: Space) -> Result<(), TransformError> {
+        self.try_rotate(axis, angle, space)
     }
 
     #[inline]
@@ -296,7 +250,7 @@ impl Transform {
             return Err(TransformError::NonFiniteAngle);
         }
 
-        let Some(axis) = axis.try_normalize() else {
+        let Ok(axis) = axis.normalize() else {
             return Err(TransformError::ZeroAxis);
         };
 
@@ -304,14 +258,14 @@ impl Transform {
             return Err(TransformError::InvalidRotation);
         }
 
-        let delta = Quat::from_axis_angle(axis, angle);
+        let delta = Quat::from_axis_angle(axis, angle)?;
 
         let rotation = match space {
-            Space::Global => delta * self.rotation,
-            Space::Local => self.rotation * delta,
+            Space::Global => (delta * self.rotation)?,
+            Space::Local => (self.rotation * delta)?,
         };
 
-        let Some(rotation) = rotation.try_normalize() else {
+        let Ok(rotation) = rotation.normalize() else {
             return Err(TransformError::InvalidRotation);
         };
 

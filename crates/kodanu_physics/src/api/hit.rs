@@ -1,10 +1,10 @@
-use kodanu_math::Vec3;
+use plam::Vec3;
 
 #[cfg(feature = "serde")]
 use serde::{Deserialize, Serialize};
 
 #[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
-#[derive(Debug, Clone, Copy, PartialEq, PartialOrd)]
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Hit {
     pub point: Vec3,
     pub normal: Vec3,

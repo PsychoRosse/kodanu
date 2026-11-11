@@ -1,8 +1,8 @@
-use crate::Transform;
+use crate::{Transform, TransformError};
 
 use {
     clama::Component,
-    kodanu_math::{Mat4, Vec3},
+    plam::{Mat4, Vec3},
 };
 
 #[cfg(feature = "serde")]
@@ -32,14 +32,16 @@ impl GlobalTransform {
         Self { matrix }
     }
 
-    #[must_use]
-    pub fn from_transform(transform: &Transform) -> Self {
-        Self::from_matrix(transform.matrix_from_scale_rotation_translation())
+    pub fn from_transform(transform: &Transform) -> Result<Self, TransformError> {
+        Ok(Self::from_matrix(
+            transform.matrix_from_scale_rotation_translation()?,
+        ))
     }
 
-    #[must_use]
-    pub fn from_parent(parent: &Self, local: &Transform) -> Self {
-        Self::from_matrix(parent.matrix * local.matrix_from_scale_rotation_translation())
+    pub fn from_parent(parent: &Self, local: &Transform) -> Result<Self, TransformError> {
+        Ok(Self::from_matrix(
+            (parent.matrix * local.matrix_from_scale_rotation_translation()?)?,
+        ))
     }
 
     #[must_use]
@@ -47,45 +49,31 @@ impl GlobalTransform {
         self.matrix
     }
 
+    pub fn inverse_matrix(&self) -> Result<Mat4, TransformError> {
+        Ok(self.matrix.inverse()?)
+    }
+
     #[must_use]
     pub fn try_inverse_matrix(&self) -> Option<Mat4> {
-        self.matrix.try_inverse()
+        self.inverse_matrix().ok()
     }
 
-    #[must_use]
-    pub fn unchecked_inverse_matrix(&self) -> Mat4 {
-        self.matrix.inverse()
-    }
-
-    #[must_use]
-    pub fn transform_point(&self, point: Vec3) -> Vec3 {
-        self.matrix.transform_point3(point)
+    pub fn transform_point(&self, point: Vec3) -> Result<Vec3, TransformError> {
+        Ok(self.matrix.transform_point3(point)?)
     }
 
     #[must_use]
     pub fn try_transform_point(&self, point: Vec3) -> Option<Vec3> {
-        if !point.is_finite() {
-            return None;
-        }
-
-        let result = self.transform_point(point);
-        result.is_finite().then_some(result)
+        self.transform_point(point).ok()
     }
 
     #[must_use]
     pub fn try_world_to_local(&self, point: Vec3) -> Option<Vec3> {
-        if !point.is_finite() {
-            return None;
-        }
-
-        let inverse = self.matrix.try_inverse()?;
-        let result = inverse.transform_point3(point);
-
-        result.is_finite().then_some(result)
+        let inverse = self.matrix.inverse().ok()?;
+        inverse.transform_point3(point).ok()
     }
 
-    #[must_use]
-    pub fn position(&self) -> Vec3 {
+    pub fn position(&self) -> Result<Vec3, TransformError> {
         self.transform_point(Vec3::ZERO)
     }
 }

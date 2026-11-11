@@ -1,8 +1,8 @@
 use crate::Color;
 
-use {clama::Component, kodanu_macros::Getters, kodanu_math::Vec3};
+use {clama::Component, kodanu_macros::Getters, plam::Vec3};
 
-#[derive(Getters, Component, Debug, Clone, Copy, PartialEq, PartialOrd)]
+#[derive(Getters, Component, Debug, Clone, Copy, PartialEq)]
 pub struct DirectLight {
     #[getter(copy)]
     direction: Vec3,

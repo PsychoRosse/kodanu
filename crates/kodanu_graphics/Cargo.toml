@@ -15,7 +15,7 @@ bitflags = { workspace = true }
 thiserror = { workspace = true }
 serde = { workspace = true }
 
-kodanu_math = { workspace = true }
+plam = { workspace = true }
 kodanu_transform = { workspace = true }
 kodanu_window = { workspace = true }
 kodanu_camera = { workspace = true }

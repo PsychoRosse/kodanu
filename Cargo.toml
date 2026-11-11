@@ -7,7 +7,6 @@ members = [
     "crates/kodanu_graphics",
     "crates/kodanu_input",
     "crates/kodanu_macros",
-    "crates/kodanu_math",
     "crates/kodanu_physics",
     "crates/kodanu_plugins",
     "crates/kodanu_time",
@@ -29,7 +28,9 @@ homepage = "https://github.com/raaiden666/kodanu"
 authors = ["raaiden666"]
 
 [workspace.dependencies]
-clama = { git = "https://github.com/PsychoRosse/clama"}
+clama = { git = "https://github.com/PsychoRosse/clama" }
+plam = { git = "https://github.com/PsychoRosse/plam", optional = true }
+
 winit = { version = "0.31.0-beta.3" }
 wgpu = { version = "30.0.1" }
 
@@ -52,7 +53,6 @@ kodanu_camera = { package = "kodanu_camera", path = "crates/kodanu_camera" }
 kodanu_graphics = { package = "kodanu_graphics", path = "crates/kodanu_graphics" }
 kodanu_input = { package = "kodanu_input", path = "crates/kodanu_input" }
 kodanu_macros = { package = "kodanu_macros", path = "crates/kodanu_macros" }
-kodanu_math = { package = "kodanu_math", path = "crates/kodanu_math" }
 kodanu_physics = { package = "kodanu_physics", path = "crates/kodanu_physics" }
 kodanu_plugins = { package = "kodanu_plugins", path = "crates/kodanu_plugins" }
 kodanu_time = { package = "kodanu_time", path = "crates/kodanu_time" }

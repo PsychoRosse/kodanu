@@ -73,11 +73,13 @@ impl RenderQueue {
                 ),
             };
 
-            let gpu_model = GpuModel::new(
-                device,
-                model_layout,
-                transform.matrix_from_scale_rotation_translation(),
-            );
+            let Some(matrix) = transform.matrix_from_scale_rotation_translation().ok() else {
+                continue;
+            };
+
+            let Some(gpu_model) = GpuModel::new(device, model_layout, matrix) else {
+                continue;
+            };
 
             queue.push(RenderItem::new(gpu_mesh, gpu_material, gpu_model))
         }

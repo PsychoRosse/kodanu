@@ -2,7 +2,7 @@ use crate::{Closing, KeyboardEvent, MouseEvent, MouseWheelEvent, Redrawing};
 
 pub use {
     clama::{EventBuffer, Plugin, Registry},
-    kodanu_math::{MousePos, SurfaceSize},
+    plam::{MousePosition, SurfaceSize},
 };
 
 #[derive(Clone, Copy)]
@@ -18,7 +18,7 @@ impl Plugin for WindowEventPlugin {
         registry
             .with_event(EventBuffer::<KeyboardEvent>::default())
             .with_event(EventBuffer::<MouseEvent>::default())
-            .with_event(EventBuffer::<MousePos>::default())
+            .with_event(EventBuffer::<MousePosition>::default())
             .with_event(EventBuffer::<MouseWheelEvent>::default());
     }
 }

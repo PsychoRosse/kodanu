@@ -6,7 +6,7 @@ use kodanu_window::{
 use {
     clama::{Plugin, PluginRegistry, Registry, Scheduler, World, WorldCell},
     kodanu_graphics::{Backend, Instance, InstanceDescriptor},
-    kodanu_math::{MousePos, SurfaceSize},
+    plam::{MousePosition, SurfaceSize},
     kodanu_plugins::DevPlugins,
     kodanu_time::Time,
 };
@@ -78,7 +78,7 @@ impl Application for App {
                 cell.get_event_mut_now::<MouseEvent>().send(event);
             }
             WindowEvent::PointerMoved(position) => {
-                cell.get_event_mut_now::<MousePos>().send(position);
+                cell.get_event_mut_now::<MousePosition>().send(position);
             }
             WindowEvent::MouseWheel(delta) => {
                 cell.get_event_mut_now::<MouseWheelEvent>().send(delta);

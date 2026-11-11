@@ -1,6 +1,6 @@
 use {clama::Component, kodanu::math::Vec3};
 
-#[derive(Component, Default, Debug, Clone, Copy, PartialEq, PartialOrd)]
+#[derive(Component, Default, Debug, Clone, Copy, PartialEq)]
 pub struct Velocity {
     pub linear: Vec3,
 }

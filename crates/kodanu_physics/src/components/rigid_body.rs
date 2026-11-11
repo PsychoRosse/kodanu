@@ -35,22 +35,28 @@ impl RigidBody {
 }
 
 impl RigidBody {
-    pub(crate) fn builder(&self, transform: &Transform) -> rapier3d::RigidBodyBuilder {
-        let (axis, angle) = transform.rotation.to_axis_angle();
+    pub(crate) fn builder(&self, transform: &Transform) -> Option<rapier3d::RigidBodyBuilder> {
+        let (axis, angle) = transform.rotation.to_axis_angle().ok()?;
 
         let angle = angle.to_radians();
 
         let position = rapier3d::Vector::new(
-            transform.position.x,
-            transform.position.y,
-            transform.position.z,
+            transform.position.x(),
+            transform.position.y(),
+            transform.position.z(),
         );
 
-        let ang = rapier3d::AngVector::new(axis.x * angle, axis.y * angle, axis.z * angle);
+        let ang = rapier3d::AngVector::new(
+            axis.x() * angle,
+            axis.y() * angle,
+            axis.z() * angle,
+        );
 
-        rapier3d::RigidBodyBuilder::new(self.body_type)
-            .translation(position)
-            .rotation(ang)
+        Some(
+            rapier3d::RigidBodyBuilder::new(self.body_type)
+                .translation(position)
+                .rotation(ang),
+        )
     }
 
     pub(crate) fn set_handle(&mut self, handle: Option<rapier3d::RigidBodyHandle>) {

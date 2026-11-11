@@ -1,6 +1,6 @@
 use {
     bytemuck::{Pod, Zeroable},
-    kodanu_math::Mat4,
+    plam::{Mat4, Mat4Error},
 };
 
 #[repr(C)]
@@ -10,12 +10,14 @@ pub(crate) struct ModelUniform {
     normal: [[f32; 4]; 4],
 }
 
-impl From<Mat4> for ModelUniform {
+impl TryFrom<Mat4> for ModelUniform {
+    type Error = Mat4Error;
+
     #[inline]
-    fn from(value: Mat4) -> Self {
-        Self {
+    fn try_from(value: Mat4) -> Result<Self, Self::Error> {
+        Ok(Self {
             model: value.to_cols_array_2d(),
-            normal: value.inverse().transpose().to_cols_array_2d(),
-        }
+            normal: value.inverse()?.transpose()?.to_cols_array_2d(),
+        })
     }
 }

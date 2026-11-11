@@ -3,7 +3,7 @@ use crate::{ActionMap, Axis, DeviceState};
 use {
     clama::{EventReader, Res, ResMut, Resource},
     kodanu_macros::Getters,
-    kodanu_math::{MouseDelta, MousePos, MouseScroll, MouseScrollDelta},
+    plam::{MouseDelta, MousePosition, MouseScroll, MouseScrollDelta},
     kodanu_time::Time,
     std::time::Duration,
 };
@@ -26,7 +26,7 @@ pub struct Input {
     #[getter(copy, must_use)]
     mouse_wheel_delta: MouseScrollDelta,
     #[getter(copy, must_use)]
-    mouse_position: Option<MousePos>,
+    mouse_position: Option<MousePosition>,
 }
 
 impl Input {
@@ -47,7 +47,7 @@ impl Input {
         mut input: ResMut<Input>,
         keyboard: EventReader<KeyboardEvent>,
         mouse: EventReader<MouseEvent>,
-        position: EventReader<MousePos>,
+        position: EventReader<MousePosition>,
         wheel: EventReader<MouseWheelEvent>,
     ) {
         for event in keyboard.iter() {
@@ -77,8 +77,10 @@ impl Input {
         }
 
         for event in position.iter() {
-            if let Some(pervious) = input.mouse_position {
-                input.mouse_delta += *event - pervious;
+            if let Some(pervious) = input.mouse_position
+                && let Ok(delta) = event.checked_sub(pervious)
+            {
+                let _ = input.mouse_delta.checked_add_assign(delta);
             }
 
             input.mouse_position = Some(*event);
@@ -88,12 +90,14 @@ impl Input {
             match event.scroll() {
                 MouseScroll::Lines(lines) => {
                     input.mouse_wheel_delta = MouseScrollDelta::new(
-                        lines.x() * MouseScrollDelta::DEFAULT_MULTIPLE,
-                        lines.y() * MouseScrollDelta::DEFAULT_MULTIPLE,
+                        lines.x() * MouseScrollDelta::DEFAULT_MULTIPLIER,
+                        lines.y() * MouseScrollDelta::DEFAULT_MULTIPLIER,
                     )
+                    .unwrap_or_default();
                 }
                 MouseScroll::Pixels(pixels) => {
-                    input.mouse_wheel_delta = MouseScrollDelta::new(pixels.x(), pixels.y())
+                    input.mouse_wheel_delta =
+                        MouseScrollDelta::new(pixels.x(), pixels.y()).unwrap_or_default();
                 }
             }
         }

@@ -4,7 +4,7 @@ pub mod prelude {
     pub use kodanu_graphics::prelude::*;
     pub use kodanu_input::prelude::*;
     pub use kodanu_macros::prelude::*;
-    pub use kodanu_math::prelude::*;
+    pub use plam::prelude::*;
     pub use kodanu_plugins::prelude::*;
     pub use kodanu_time::prelude::*;
     pub use kodanu_transform::prelude::*;
@@ -19,6 +19,6 @@ pub use kodanu_physics as physics;
 
 pub use {
     kodanu_app as app, kodanu_camera as camera, kodanu_graphics as graphics, kodanu_input as input,
-    kodanu_math as math, kodanu_plugins as plugins, kodanu_time as time,
+    plam as math, kodanu_plugins as plugins, kodanu_time as time,
     kodanu_transform as transform, kodanu_window as window,
 };

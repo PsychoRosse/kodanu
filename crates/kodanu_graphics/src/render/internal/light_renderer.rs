@@ -71,17 +71,23 @@ impl LightRenderer {
 impl LightRenderer {
     #[inline]
     pub fn update(&self, queue: &WgpuQueue, light: &DirectLight) {
-        queue.write_buffer(&self.buffer, 0, bytes_of(&LightUniform::from(light)));
+        let Ok(uniform) = LightUniform::try_from(light) else {
+            return;
+        };
+
+        queue.write_buffer(&self.buffer, 0, bytes_of(&uniform));
     }
 }
 
-impl From<&DirectLight> for LightUniform {
+impl TryFrom<&DirectLight> for LightUniform {
+    type Error = plam::Vec3Error;
+
     #[inline]
-    fn from(value: &DirectLight) -> Self {
-        Self::new(
-            value.direction().normalize(),
+    fn try_from(value: &DirectLight) -> Result<Self, Self::Error> {
+        Ok(Self::new(
+            value.direction().normalize()?,
             value.intensity(),
             value.color(),
-        )
+        ))
     }
 }

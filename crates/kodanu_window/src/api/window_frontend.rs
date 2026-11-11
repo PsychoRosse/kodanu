@@ -1,4 +1,4 @@
-use kodanu_math::SurfaceSize;
+use plam::SurfaceSize;
 
 pub trait WindowFrontend {
     fn redraw(&self);

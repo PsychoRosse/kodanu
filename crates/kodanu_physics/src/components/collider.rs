@@ -1,6 +1,6 @@
 use crate::rapier3d;
 
-use {clama::Component, kodanu_macros::Getters, kodanu_math::Vec3};
+use {clama::Component, kodanu_macros::Getters, plam::Vec3};
 
 #[cfg(feature = "serde")]
 use serde::{Deserialize, Serialize};
@@ -24,17 +24,21 @@ impl Default for Collider {
 }
 
 impl Collider {
-    pub fn cube(size: Vec3) -> Self {
-        let half = size * 0.5;
+    pub fn cube(size: Vec3) -> Option<Self> {
+        let half = (size * 0.5).ok()?;
 
-        Self::from(rapier3d::ColliderShape::cuboid(half.x, half.y, half.z))
+        Some(Self::from(rapier3d::ColliderShape::cuboid(
+            half.x(),
+            half.y(),
+            half.z(),
+        )))
     }
 
     pub fn triangle(a: Vec3, b: Vec3, c: Vec3) -> Self {
         Self::from(rapier3d::ColliderShape::triangle(
-            rapier3d::Vec3::new(a.x, a.y, a.z),
-            rapier3d::Vec3::new(b.x, b.y, b.z),
-            rapier3d::Vec3::new(c.x, c.y, c.z),
+            rapier3d::Vec3::new(a.x(), a.y(), a.z()),
+            rapier3d::Vec3::new(b.x(), b.y(), b.z()),
+            rapier3d::Vec3::new(c.x(), c.y(), c.z()),
         ))
     }
 

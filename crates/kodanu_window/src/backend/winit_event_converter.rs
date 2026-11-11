@@ -4,7 +4,7 @@ use crate::{
     Button, ButtonStatus, Key, KeyStatus, KeyboardEvent, MouseEvent, MouseWheelEvent, WindowEvent,
 };
 
-use kodanu_math::{MousePos, MouseScroll, MouseScrollDelta, SurfaceSize};
+use plam::{MousePosition, MouseScroll, MouseScrollDelta, SurfaceSize};
 
 #[derive(Clone, Copy)]
 pub struct WinitEventConverter;
@@ -33,7 +33,7 @@ impl WinitEventConverter {
                 Some(WindowEvent::KeyboardInput(event))
             }
             winit::WindowEvent::PointerMoved { position, .. } => {
-                let pos = MousePos::new(position.x as f32, position.y as f32);
+                let pos = MousePosition::new(position.x as f32, position.y as f32).ok()?;
 
                 Some(WindowEvent::PointerMoved(pos))
             }
@@ -47,13 +47,13 @@ impl WinitEventConverter {
             }
             winit::WindowEvent::MouseWheel { delta, .. } => match delta {
                 winit::MouseScrollDelta::LineDelta(x, y) => {
-                    let delta = MouseScrollDelta::new(x, y);
+                    let delta = MouseScrollDelta::new(x, y).ok()?;
                     let event = MouseWheelEvent::from(MouseScroll::Lines(delta));
 
                     Some(WindowEvent::MouseWheel(event))
                 }
                 winit::MouseScrollDelta::PixelDelta(delta) => {
-                    let delta = MouseScrollDelta::new(delta.x as f32, delta.y as f32);
+                    let delta = MouseScrollDelta::new(delta.x as f32, delta.y as f32).ok()?;
                     let event = MouseWheelEvent::from(MouseScroll::Pixels(delta));
 
                     Some(WindowEvent::MouseWheel(event))

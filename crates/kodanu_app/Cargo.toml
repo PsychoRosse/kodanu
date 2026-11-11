@@ -24,6 +24,6 @@ pollster = { workspace = true }
 
 kodanu_window = { workspace = true }
 kodanu_time = { workspace = true }
-kodanu_math = { workspace = true }
+plam = { workspace = true }
 kodanu_graphics = { workspace = true }
 kodanu_plugins = { workspace = true }

@@ -2,7 +2,7 @@ use crate::Projection;
 
 use {
     clama::Component,
-    kodanu_math::{Mat4, SurfaceSize},
+    plam::{Mat4, Mat4Error, SurfaceSize},
 };
 
 #[cfg(feature = "serde")]
@@ -15,9 +15,8 @@ pub struct Camera {
 }
 
 impl Camera {
-    #[must_use]
-    pub fn view_projection_matrix(&self, view_matrix: Mat4) -> Mat4 {
-        self.projection.projection_matrix() * view_matrix
+    pub fn view_projection_matrix(&self, view_matrix: Mat4) -> Result<Mat4, Mat4Error> {
+        self.projection.projection_matrix()? * view_matrix
     }
 
     pub fn set_aspect_from_surface(&mut self, size: SurfaceSize) {
@@ -28,8 +27,7 @@ impl Camera {
         }
     }
 
-    #[must_use]
-    pub fn projection_matrix(&self) -> Mat4 {
+    pub fn projection_matrix(&self) -> Result<Mat4, Mat4Error> {
         self.projection.projection_matrix()
     }
 

@@ -1,10 +1,10 @@
-use {clama::Event, kodanu_macros::Getters, kodanu_math::MouseScroll};
+use {clama::Event, kodanu_macros::Getters, plam::MouseScroll};
 
 #[cfg(feature = "serde")]
 use serde::{Deserialize, Serialize};
 
 #[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
-#[derive(Getters, Event, Debug, Clone, Copy, PartialEq, PartialOrd)]
+#[derive(Getters, Event, Debug, Clone, Copy, PartialEq)]
 pub struct MouseWheelEvent {
     #[getter(copy, must_use)]
     scroll: MouseScroll,

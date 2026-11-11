@@ -1,6 +1,6 @@
 use {
     bytemuck::{Pod, Zeroable},
-    kodanu_math::Mat4,
+    plam::Mat4,
 };
 
 #[repr(C)]
