@@ -1,7 +1,6 @@
-use crate::{Closing, KeyboardEvent, MouseEvent, MouseWheelEvent, Redrawing};
-
 pub use {
     clama::{EventBuffer, Plugin, Registry},
+    glumy::{Closing, KeyboardEvent, MouseEvent, MouseWheelEvent, Redrawing},
     plam::{MousePosition, SurfaceSize},
 };
 

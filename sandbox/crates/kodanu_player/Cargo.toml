@@ -15,6 +15,8 @@ all-features = true
 rustdoc-args = ["--document-private-items"]
 
 [dependencies]
-clama = { workspace = true }
+clama.workspace = true
+glumy.workspace = true
+plam.workspace = true
 
-kodanu = { workspace = true }
+kodanu.workspace = true

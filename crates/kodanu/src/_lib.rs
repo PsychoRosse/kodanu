@@ -4,11 +4,9 @@ pub mod prelude {
     pub use kodanu_graphics::prelude::*;
     pub use kodanu_input::prelude::*;
     pub use kodanu_macros::prelude::*;
-    pub use plam::prelude::*;
     pub use kodanu_plugins::prelude::*;
     pub use kodanu_time::prelude::*;
     pub use kodanu_transform::prelude::*;
-    pub use kodanu_window::prelude::*;
 
     #[cfg(feature = "physics")]
     pub use kodanu_physics::prelude::*;
@@ -19,6 +17,5 @@ pub use kodanu_physics as physics;
 
 pub use {
     kodanu_app as app, kodanu_camera as camera, kodanu_graphics as graphics, kodanu_input as input,
-    plam as math, kodanu_plugins as plugins, kodanu_time as time,
-    kodanu_transform as transform, kodanu_window as window,
+    kodanu_plugins as plugins, kodanu_time as time, kodanu_transform as transform,
 };

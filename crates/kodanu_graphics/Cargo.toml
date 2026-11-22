@@ -7,16 +7,15 @@ edition = "2024"
 path = "src/_lib.rs"
 
 [dependencies]
-clama = { workspace = true }
-wgpu = { workspace = true }
-bytemuck = { workspace = true }
-pollster = { workspace = true }
-bitflags = { workspace = true }
-thiserror = { workspace = true }
-serde = { workspace = true }
+clama.workspace = true
+plam.workspace = true
+glumy.workspace = true
+wgpu.workspace = true
+bytemuck.workspace = true
+bitflags.workspace = true
+thiserror.workspace = true
+serde.workspace = true
 
-plam = { workspace = true }
-kodanu_transform = { workspace = true }
-kodanu_window = { workspace = true }
-kodanu_camera = { workspace = true }
-kodanu_macros = { workspace = true }
+kodanu_transform.workspace = true
+kodanu_camera.workspace = true
+kodanu_macros.workspace = true

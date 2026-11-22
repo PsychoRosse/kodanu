@@ -1,8 +1,10 @@
-use clama::{Commands, Plugin, Registry, Stage};
+use {
+    clama::{Commands, Plugin, Registry, Stage},
+    plam::{Quat, Vec3},
+};
 
 use kodanu::{
     graphics::{Color, DirectLight, MeshRenderer},
-    math::{Quat, Vec3},
     physics::{Collider, RigidBody},
     transform::Transform,
 };
@@ -24,24 +26,21 @@ fn demo_scene_system(commands: Commands) {
         return;
     };
 
-    let (Ok(cube_position), Ok(cube_scale)) = (
-        Vec3::new(0.0, 1.0, -15.0),
-        Vec3::new(1.0, 1.0, 1.0),
-    ) else {
+    let (Ok(cube_position), Ok(cube_scale)) =
+        (Vec3::new(0.0, 1.0, -15.0), Vec3::new(1.0, 1.0, 1.0))
+    else {
         return;
     };
 
-    let (Ok(floating_position), Ok(floating_scale)) = (
-        Vec3::new(0.75, 3.0, -15.0),
-        Vec3::new(1.0, 1.0, 1.0),
-    ) else {
+    let (Ok(floating_position), Ok(floating_scale)) =
+        (Vec3::new(0.75, 3.0, -15.0), Vec3::new(1.0, 1.0, 1.0))
+    else {
         return;
     };
 
-    let (Ok(tilted_position), Ok(tilted_scale)) = (
-        Vec3::new(-0.75, 2.5, -15.0),
-        Vec3::new(1.0, 1.0, 1.0),
-    ) else {
+    let (Ok(tilted_position), Ok(tilted_scale)) =
+        (Vec3::new(-0.75, 2.5, -15.0), Vec3::new(1.0, 1.0, 1.0))
+    else {
         return;
     };
 

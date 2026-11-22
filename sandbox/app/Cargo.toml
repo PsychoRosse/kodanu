@@ -8,5 +8,6 @@ homepage.workspace = true
 authors.workspace = true
 
 [dependencies]
-kodanu = { workspace = true }
-kodanu_player = { workspace = true }
+glumy.workspace = true
+kodanu.workspace = true
+kodanu_player.workspace = true

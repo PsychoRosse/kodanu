@@ -19,12 +19,12 @@ all-features = true
 rustdoc-args = ["--document-private-items"]
 
 [dependencies]
-clama = { workspace = true }
+clama.workspace = true
+plam.workspace = true
+glumy.workspace = true
 
-plam = { workspace = true }
-kodanu_window = { workspace = true }
-kodanu_macros = { workspace = true }
-kodanu_time = { workspace = true }
+kodanu_macros.workspace = true
+kodanu_time.workspace = true
 
 serde = { workspace = true, features = ["derive"], optional = true }
 

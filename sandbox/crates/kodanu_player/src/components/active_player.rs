@@ -1,4 +1,4 @@
 use clama::Component;
 
-#[derive(Component, Default, Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
+#[derive(Component, Default, Debug, Clone, Copy, PartialEq, Eq)]
 pub struct ActivePlayer;

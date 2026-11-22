@@ -1,6 +1,6 @@
 use crate::{Axis, AxisBinding, Input};
 
-use {kodanu_macros::map_with_capacity, kodanu_window::Key, std::collections::HashMap};
+use {glumy::Key, kodanu_macros::map_with_capacity, std::collections::HashMap};
 
 #[cfg(feature = "serde")]
 use serde::{Deserialize, Serialize};

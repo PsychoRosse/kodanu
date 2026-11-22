@@ -7,16 +7,14 @@ edition = "2024"
 path = "src/_lib.rs"
 
 [dependencies]
-kodanu_app = { workspace = true }
-kodanu_camera = { workspace = true }
-kodanu_graphics = { workspace = true }
-kodanu_input = { workspace = true }
-plam = { workspace = true }
-kodanu_transform = { workspace = true }
-kodanu_window = { workspace = true }
-kodanu_time = { workspace = true }
-kodanu_plugins = { workspace = true }
-kodanu_macros = { workspace = true}
+kodanu_app.workspace = true
+kodanu_camera.workspace = true
+kodanu_graphics.workspace = true
+kodanu_input.workspace = true
+kodanu_transform.workspace = true
+kodanu_time.workspace = true
+kodanu_plugins.workspace = true
+kodanu_macros.workspace = true
 
 kodanu_physics = { workspace = true, optional = true }
 

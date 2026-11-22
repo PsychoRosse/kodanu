@@ -6,7 +6,7 @@ use wgpu::{
     MemoryBudgetThresholds as WgpuMemoryBudgetThresholds,
 };
 
-use {kodanu_macros::Getters, plam::SurfaceSize, kodanu_window::SurfaceTarget};
+use {glumy::SurfaceTarget, kodanu_macros::Getters, plam::SurfaceSize};
 
 #[derive(Getters, Debug)]
 pub struct InstanceDescriptor {

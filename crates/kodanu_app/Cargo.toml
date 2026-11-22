@@ -19,11 +19,11 @@ all-features = true
 rustdoc-args = ["--document-private-items"]
 
 [dependencies]
-clama = { workspace = true }
-pollster = { workspace = true }
+clama.workspace = true
+glumy.workspace = true
+pollster.workspace = true
 
-kodanu_window = { workspace = true }
-kodanu_time = { workspace = true }
-plam = { workspace = true }
-kodanu_graphics = { workspace = true }
-kodanu_plugins = { workspace = true }
+kodanu_time.workspace = true
+plam.workspace = true
+kodanu_graphics.workspace = true
+kodanu_plugins.workspace = true

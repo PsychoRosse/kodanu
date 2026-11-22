@@ -1,4 +1,4 @@
-use kodanu_window::{
+use glumy::{
     Application, Closing, EventLoopError, KeyboardEvent, MouseEvent, MouseWheelEvent, Redrawing,
     WindowApplication, WindowAttributes, WindowEvent, WindowFrontend, WindowHandle, WindowId,
 };
@@ -6,9 +6,9 @@ use kodanu_window::{
 use {
     clama::{Plugin, PluginRegistry, Registry, Scheduler, World, WorldCell},
     kodanu_graphics::{Backend, Instance, InstanceDescriptor},
-    plam::{MousePosition, SurfaceSize},
     kodanu_plugins::DevPlugins,
     kodanu_time::Time,
+    plam::{MousePosition, SurfaceSize},
 };
 
 use {pollster::block_on, std::process::exit};
@@ -83,7 +83,6 @@ impl Application for App {
             WindowEvent::MouseWheel(delta) => {
                 cell.get_event_mut_now::<MouseWheelEvent>().send(delta);
             }
-            _ => {}
         }
     }
 }

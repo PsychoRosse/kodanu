@@ -43,6 +43,7 @@ impl GpuModel {
 }
 
 impl GpuModel {
+    #[allow(dead_code)]
     pub fn update(&self, queue: &WgpuQueue, matrix: Mat4) {
         let Ok(uniform) = ModelUniform::try_from(matrix) else {
             return;

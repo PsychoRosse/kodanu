@@ -7,13 +7,12 @@ edition = "2024"
 path = "src/_lib.rs"
 
 [dependencies]
-clama = { workspace = true }
-rapier3d = { workspace = true }
+plam.workspace = true
+clama.workspace = true
+rapier3d.workspace = true
 
-plam = { workspace = true }
-kodanu_transform = { workspace = true }
-kodanu_graphics = { workspace = true }
-kodanu_macros = { workspace = true }
+kodanu_transform.workspace = true
+kodanu_macros.workspace = true
 
 serde = { workspace = true, features = ["derive"], optional = true }
 

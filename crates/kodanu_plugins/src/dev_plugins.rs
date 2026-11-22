@@ -1,10 +1,11 @@
+use crate::WindowEventPlugin;
+
 pub use {
     clama::{Plugin, Registry},
     kodanu_graphics::RenderPlugin,
     kodanu_input::InputPlugin,
     kodanu_physics::PhysicsPlugin,
     kodanu_time::TimePlugin,
-    kodanu_window::WindowEventPlugin,
 };
 
 pub struct DevPlugins;

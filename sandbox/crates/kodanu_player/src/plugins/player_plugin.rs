@@ -3,14 +3,16 @@ use crate::{ActivePlayer, PlayerSettings, PlayerState, Velocity};
 use kodanu::{
     camera::{ActiveCamera, Camera, CameraSettings, CameraState},
     input::{Axis, Input},
-    math::{Quat, Vec3},
     physics::{Collider, PhysicsWorld, RigidBody},
     time::Time,
     transform::Transform,
-    window::Key,
 };
 
-use clama::{Commands, Plugin, Query, Read, Registry, Res, Stage, With, Write};
+use {
+    clama::{Commands, Plugin, Query, Read, Registry, Res, Stage, With, Write},
+    glumy::Key,
+    plam::{Quat, Vec3},
+};
 
 pub struct PlayerPlugin;
 

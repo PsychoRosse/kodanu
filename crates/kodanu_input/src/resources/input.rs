@@ -3,14 +3,12 @@ use crate::{ActionMap, Axis, DeviceState};
 use {
     clama::{EventReader, Res, ResMut, Resource},
     kodanu_macros::Getters,
-    plam::{MouseDelta, MousePosition, MouseScroll, MouseScrollDelta},
     kodanu_time::Time,
+    plam::{MouseDelta, MousePosition, MouseScroll, MouseScrollDelta},
     std::time::Duration,
 };
 
-pub use kodanu_window::{
-    Button, ButtonStatus, Key, KeyStatus, KeyboardEvent, MouseEvent, MouseWheelEvent,
-};
+pub use glumy::{Button, ButtonStatus, Key, KeyStatus, KeyboardEvent, MouseEvent, MouseWheelEvent};
 
 #[cfg(feature = "serde")]
 use serde::{Deserialize, Serialize};

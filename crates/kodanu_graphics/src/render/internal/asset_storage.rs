@@ -18,6 +18,7 @@ impl<A> Default for AssetStorage<A> {
 }
 
 impl<A> AssetStorage<A> {
+    #[allow(dead_code)]
     pub fn with_capacity(capacity: usize) -> Self {
         Self {
             slots: Vec::with_capacity(capacity),
@@ -44,6 +45,7 @@ impl<A> AssetStorage<A> {
         AssetHandle::new(id, gens)
     }
 
+    #[allow(dead_code)]
     pub fn remove(&mut self, id: AssetHandle<A>) -> Option<A> {
         let slot = self.slots.get_mut(id.as_usize())?;
 
@@ -71,6 +73,7 @@ impl<A> AssetStorage<A> {
         None
     }
 
+    #[allow(dead_code)]
     pub fn get_mut(&mut self, id: AssetHandle<A>) -> Option<&mut A> {
         let slot = self.slots.get_mut(id.as_usize())?;
 

@@ -1,6 +1,9 @@
-use kodanu::prelude::*;
+use {kodanu::app::App, kodanu::plugins::DevPlugins};
 
-use kodanu_player::{DemoScenePlugin, PlayerPlugin};
+use {
+    glumy::{EventLoopError, WindowAttributes},
+    kodanu_player::{DemoScenePlugin, PlayerPlugin},
+};
 
 fn main() -> Result<(), EventLoopError> {
     App::default()
