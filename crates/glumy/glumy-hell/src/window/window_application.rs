@@ -11,15 +11,6 @@ pub struct WindowApplication<A: Application> {
     attributes: WindowAttributes,
 }
 
-impl<A: Application> std::fmt::Debug for WindowApplication<A> {
-    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
-        f.debug_struct("WindowApplication")
-            .field("Application", &"<dyn Application>")
-            .field("Attributes", &self.attributes)
-            .finish()
-    }
-}
-
 impl<A: Application> WindowApplication<A> {
     pub fn new(attributes: WindowAttributes, application: A) -> Self {
         Self {

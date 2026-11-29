@@ -1,4 +1,5 @@
 mod application;
+mod application_error;
 mod button;
 mod button_status;
 mod closing;
@@ -25,9 +26,9 @@ mod window_resized_event;
 mod winit_event_converter;
 
 pub use {
-    application::Application, button::Button, button_status::ButtonStatus, closing::CloseEvent,
-    event_loop_error::EventLoopError, key::Key, key_status::KeyStatus,
-    keyboard_event::KeyboardEvent, mouse_event::MouseEvent,
+    application::Application, application_error::ApplicationError, button::Button,
+    button_status::ButtonStatus, closing::CloseEvent, event_loop_error::EventLoopError, key::Key,
+    key_status::KeyStatus, keyboard_event::KeyboardEvent, mouse_event::MouseEvent,
     mouse_position_event::MousePositionEvent, mouse_wheel_event::MouseWheelEvent,
     redrawing::RedrawEvent, surface_target::SurfaceTarget, window_application::WindowApplication,
     window_attributes::WindowAttributes, window_backend::WindowBackend, window_error::WindowError,

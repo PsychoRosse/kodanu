@@ -1,4 +1,3 @@
-mod app;
-mod app_error;
+mod kodanu;
 
-pub use {app::App, app_error::AppError};
+pub use kodanu::Kodanu;

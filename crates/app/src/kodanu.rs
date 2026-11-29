@@ -1,24 +1,21 @@
-use crate::AppError;
-
 use glumy::{
-    Application, EventLoopError, Time, WindowApplication, WindowAttributes, WindowEvent,
-    WindowEventPlugin, WindowFrontend, WindowHandle, WindowId, WindowResizedEvent,
+    Application, ApplicationError, EventLoopError, Time, WindowApplication, WindowAttributes,
+    WindowEvent, WindowEventPlugin, WindowFrontend, WindowHandle, WindowId, WindowResizedEvent,
 };
 
 use {
     clama::{Plugin, PluginRegistry, Registry, Scheduler, World, WorldCell},
     dum::RawOrchestrator,
-    std::process::exit,
 };
 
 #[derive(Default)]
-pub struct App {
+pub struct Kodanu {
     plugins: PluginRegistry,
     schduler: Scheduler,
     world: World,
 }
 
-impl App {
+impl Kodanu {
     pub fn run_from(mut self, attributes: WindowAttributes) -> Result<(), EventLoopError> {
         self.plugins
             .build(WorldCell::from(&mut self.world), &mut self.schduler);
@@ -29,26 +26,26 @@ impl App {
     }
 }
 
-impl App {
+impl Kodanu {
     pub fn with_plugin<P: Plugin>(mut self, plugin: P) -> Self {
         self.plugins.with_plugin(plugin);
         self
     }
 }
 
-impl Application for App {
+impl Application for Kodanu {
     fn start(&mut self, window: &impl WindowFrontend, handle: &impl WindowHandle) {
         if !self.plugins.is_plugin_registered::<WindowEventPlugin>() {
-            exit(0)
+            return;
         }
 
         let target = handle
             .target()
-            .unwrap_or_else(|_| panic!("{}", AppError::TargetHandleCreate));
+            .unwrap_or_else(|_| panic!("Failed to create target handle"));
 
         let mut orchestrator =
             RawOrchestrator::block_on_new(target.raw_window(), target.raw_display())
-                .unwrap_or_else(|_| panic!("{}", AppError::OrschestratorCreate));
+                .unwrap_or_else(|_| panic!("{:?}", ApplicationError::OrchestratorCreate));
 
         orchestrator.resize(window.size());
 

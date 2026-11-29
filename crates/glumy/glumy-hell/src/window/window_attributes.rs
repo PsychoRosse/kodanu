@@ -1,10 +1,12 @@
+use plam::Extent;
+
 use winit::{dpi, window};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct WindowAttributes {
     title: &'static str,
-    size: plam::Extent,
-    min_size: plam::Extent,
+    size: Extent,
+    min_size: Extent,
     maximized: bool,
     decorations: bool,
 }
@@ -13,8 +15,8 @@ impl Default for WindowAttributes {
     fn default() -> Self {
         Self {
             title: "Engine",
-            size: plam::Extent::default(),
-            min_size: plam::Extent::default(),
+            size: Extent::default(),
+            min_size: Extent::default(),
             maximized: false,
             decorations: true,
         }
@@ -28,12 +30,12 @@ impl WindowAttributes {
     }
 
     pub fn with_size(mut self, width: u32, height: u32) -> Self {
-        self.size = plam::Extent::clamped(width, height);
+        self.size = Extent::clamped(width, height);
         self
     }
 
     pub fn with_min_size(mut self, min_width: u32, min_height: u32) -> Self {
-        self.min_size = plam::Extent::clamped(min_width, min_height);
+        self.min_size = Extent::clamped(min_width, min_height);
         self
     }
 
