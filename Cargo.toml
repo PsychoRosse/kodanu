@@ -1,25 +1,17 @@
 [workspace]
 members = [
     "bin",
-    "crates/kodanu",
-    "crates/kodanu_app",
-    "crates/kodanu_camera",
-    "crates/kodanu_graphics",
-    "crates/kodanu_input",
-    "crates/kodanu_macros",
-    "crates/kodanu_physics",
-    "crates/kodanu_plugins",
-    "crates/kodanu_time",
-    "crates/kodanu_transform",
-
-    "sandbox/app",
-    "sandbox/crates/kodanu_player",
+    "crates/glumy",
+    "crates/plam",
+    "crates/clama",
+    "crates/dum",
+    "crates/app",
+    "crates/plugin",
 ]
 
 resolver = "3"
 
 [workspace.package]
-version = "0.1.0"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/PsychoRosse/kodanu"
@@ -27,30 +19,21 @@ homepage = "https://github.com/PsychoRosse"
 authors = ["PsychoRosse"]
 
 [workspace.dependencies]
-clama = { git = "https://github.com/PsychoRosse/clama" }
-plam = { git = "https://github.com/PsychoRosse/plam" }
-glumy = { git = "https://github.com/PsychoRosse/glumy" }
+glumy = { package = "glumy", path = "crates/glumy" }
+plam = { package = "plam", path = "crates/plam" }
+clama = { package = "clama", path = "crates/clama" }
+dum = { package = "dum", path = "crates/dum" }
 
-wgpu = { version = "30.0.1" }
+winit = "0.31.0-beta.4"
+wgpu = "30.0.2"
+thiserror = "2.0.21"
+raw-window-handle = "0.6.2"
+pollster = "0.2.3"
+bitflags = "2.13.2"
+bytemuck = "1.25.2"
 
-rapier3d = { version = "0.36.0", features = ["parallel", "simd8", "f32", "serde-serialize"] }
+miette = { version = "7.6.0", features = ["fancy"] }
+serde = { version = "1.0.229", features = ["derive"] }
 
-serde = { version = "1.0.228", features = ["derive"] }
-
-bytemuck = { version = "1.25.2", features = ["derive"] }
-pollster = { version = "1.0.1" }
-bitflags = { version = "2.13.1" }
-thiserror = { version = "2.0.21" }
-
-kodanu = { package = "kodanu", path = "crates/kodanu" }
-kodanu_app = { package = "kodanu_app", path = "crates/kodanu_app" }
-kodanu_camera = { package = "kodanu_camera", path = "crates/kodanu_camera" }
-kodanu_graphics = { package = "kodanu_graphics", path = "crates/kodanu_graphics" }
-kodanu_input = { package = "kodanu_input", path = "crates/kodanu_input" }
-kodanu_macros = { package = "kodanu_macros", path = "crates/kodanu_macros" }
-kodanu_physics = { package = "kodanu_physics", path = "crates/kodanu_physics" }
-kodanu_plugins = { package = "kodanu_plugins", path = "crates/kodanu_plugins" }
-kodanu_time = { package = "kodanu_time", path = "crates/kodanu_time" }
-kodanu_transform = { package = "kodanu_transform", path = "crates/kodanu_transform" }
-
-kodanu_player = { package = "kodanu_player", path = "sandbox/crates/kodanu_player" }
+app = { package = "app", path = "crates/app" }
+plugin = { package = "plugin", path = "crates/plugin" }

@@ -1,0 +1,25 @@
+[package]
+name = "glumy"
+version = "1.1.0"
+edition = "2024"
+description = "A lightweight, ergonomic windowing abstraction built on winit."
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/PsychoRosse/glumy"
+readme = "README.md"
+keywords = ["graphics", "winit"]
+categories = ["game-development"]
+
+[[bin]]
+name = "glumy"
+path = "glumy-sandbox/src/main.rs"
+
+[lib]
+path = "glumy-hell/src/_lib.rs"
+
+[dependencies]
+plam.workspace = true
+clama.workspace = true
+winit.workspace = true
+thiserror.workspace = true
+raw-window-handle.workspace = true
+serde.workspace = true
