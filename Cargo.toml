@@ -1,12 +1,12 @@
 [workspace]
 members = [
-    "bin",
-    "crates/glumy",
-    "crates/plam",
-    "crates/clama",
-    "crates/dum",
-    "crates/app",
-    "crates/plugin",
+    "kodanu-main",
+    "kodanu-hell/glumy",
+    "kodanu-hell/plam",
+    "kodanu-hell/clama",
+    "kodanu-hell/dum",
+    "kodanu-hell/app",
+    "kodanu-hell/plugin",
 ]
 
 resolver = "3"
@@ -19,10 +19,10 @@ homepage = "https://github.com/PsychoRosse"
 authors = ["PsychoRosse"]
 
 [workspace.dependencies]
-glumy = { package = "glumy", path = "crates/glumy" }
-plam = { package = "plam", path = "crates/plam" }
-clama = { package = "clama", path = "crates/clama" }
-dum = { package = "dum", path = "crates/dum" }
+glumy = { package = "glumy", path = "kodanu-hell/glumy" }
+plam = { package = "plam", path = "kodanu-hell/plam" }
+clama = { package = "clama", path = "kodanu-hell/clama" }
+dum = { package = "dum", path = "kodanu-hell/dum" }
 
 winit = "0.31.0-beta.4"
 wgpu = "30.0.2"
@@ -35,5 +35,5 @@ bytemuck = "1.25.2"
 miette = { version = "7.6.0", features = ["fancy"] }
 serde = { version = "1.0.229", features = ["derive"] }
 
-app = { package = "app", path = "crates/app" }
-plugin = { package = "plugin", path = "crates/plugin" }
+app = { package = "app", path = "kodanu-hell/app" }
+plugin = { package = "plugin", path = "kodanu-hell/plugin" }
