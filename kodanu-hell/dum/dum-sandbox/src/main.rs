@@ -1,3 +1,4 @@
+use glumy::ApplicationError;
 use plam::{Mat4, Vec3};
 
 const EYE: Vec3 = Vec3::unchecked_new(0.0, 0.0, 10.0);
@@ -22,7 +23,11 @@ impl DumApp {
 }
 
 impl glumy::Application for DumApp {
-    fn start(&mut self, window: &impl glumy::WindowFrontend, handle: &impl glumy::WindowHandle) {
+    fn start(
+        &mut self,
+        window: &impl glumy::WindowFrontend,
+        handle: &impl glumy::WindowHandle,
+    ) -> Result<(), ApplicationError> {
         let target = handle.target().unwrap();
 
         let mut orchest =
@@ -40,11 +45,17 @@ impl glumy::Application for DumApp {
         self.camera = Some(camera);
 
         self.orchest = Some(orchest);
+
+        Ok(())
     }
 
-    fn event(&mut self, event: glumy::WindowEvent, _: glumy::WindowId) {
+    fn event(
+        &mut self,
+        event: glumy::WindowEvent,
+        _: glumy::WindowId,
+    ) -> Result<(), ApplicationError> {
         let Some(orchest) = &mut self.orchest else {
-            return;
+            return Ok(());
         };
 
         match event {
@@ -85,5 +96,7 @@ impl glumy::Application for DumApp {
             }
             _ => {}
         }
+
+        Ok(())
     }
 }

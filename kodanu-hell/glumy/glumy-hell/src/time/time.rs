@@ -45,9 +45,8 @@ impl Time {
     pub fn max_delta(&self) -> f32 {
         self.max_delta
     }
-}
 
-impl Time {
+    #[inline]
     pub fn set_max_delta(&mut self, max_delta: f32) {
         self.max_delta = max_delta;
         self.delta = self.delta.min(max_delta);

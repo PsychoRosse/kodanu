@@ -9,7 +9,7 @@ use {
     std::time::Duration,
 };
 
-#[derive(Resource, Default)]
+#[derive(Resource, Default, Debug)]
 pub struct Input {
     action_map: ActionMap,
     keyboard: DeviceState<Key>,

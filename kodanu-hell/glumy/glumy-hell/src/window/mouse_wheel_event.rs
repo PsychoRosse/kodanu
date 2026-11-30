@@ -1,4 +1,6 @@
-#[derive(clama::Event, Debug, Clone, Copy, PartialEq)]
+use clama::Event;
+
+#[derive(Event, Debug, Clone, Copy)]
 pub struct MouseWheelEvent {
     scroll: plam::MouseScroll,
 }

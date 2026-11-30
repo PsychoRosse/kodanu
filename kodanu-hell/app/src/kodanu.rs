@@ -34,27 +34,33 @@ impl Kodanu {
 }
 
 impl Application for Kodanu {
-    fn start(&mut self, window: &impl WindowFrontend, handle: &impl WindowHandle) {
+    fn start(
+        &mut self,
+        window: &impl WindowFrontend,
+        handle: &impl WindowHandle,
+    ) -> Result<(), ApplicationError> {
         if !self.plugins.is_plugin_registered::<WindowEventPlugin>() {
-            return;
+            return Err(ApplicationError::WindowEventPluginRequired);
         }
 
         let target = handle
             .target()
-            .unwrap_or_else(|_| panic!("Failed to create target handle"));
+            .map_err(|_| ApplicationError::TargetHandleCreate)?;
 
         let mut orchestrator =
             RawOrchestrator::block_on_new(target.raw_window(), target.raw_display())
-                .unwrap_or_else(|_| panic!("{:?}", ApplicationError::OrchestratorCreate));
+                .map_err(|_| ApplicationError::OrchestratorCreate)?;
 
         orchestrator.resize(window.size());
 
         self.world.with_res(orchestrator);
         self.schduler.run_startup(WorldCell::from(&mut self.world));
+
+        Ok(())
     }
 
     #[inline]
-    fn event(&mut self, event: WindowEvent, _: WindowId) {
+    fn event(&mut self, event: WindowEvent, _: WindowId) -> Result<(), ApplicationError> {
         let cell = WorldCell::from(&mut self.world);
 
         match event {
@@ -72,5 +78,7 @@ impl Application for Kodanu {
             }
             _ => {}
         }
+
+        Ok(())
     }
 }

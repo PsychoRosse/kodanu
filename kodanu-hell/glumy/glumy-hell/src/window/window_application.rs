@@ -5,6 +5,7 @@ use crate::{
 
 use winit::{application, event, event_loop, window};
 
+#[derive(Debug)]
 pub struct WindowApplication<A: Application> {
     application: A,
     window: Option<WindowBackend>,
@@ -48,8 +49,13 @@ impl<A: Application> application::ApplicationHandler for WindowApplication<A> {
             return;
         };
 
-        self.application
-            .event(event, WindowId::new(window_id.into_raw()));
+        if let Err(_) = self
+            .application
+            .event(event, WindowId::new(window_id.into_raw()))
+        {
+            event_loop.exit();
+            return;
+        }
 
         if let WindowEvent::CloseRequested = event {
             event_loop.exit();
@@ -59,8 +65,11 @@ impl<A: Application> application::ApplicationHandler for WindowApplication<A> {
     }
 
     #[inline(always)]
-    fn about_to_wait(&mut self, _: &dyn event_loop::ActiveEventLoop) {
-        self.application.tick()
+    fn about_to_wait(&mut self, event_loop: &dyn event_loop::ActiveEventLoop) {
+        let Err(_) = self.application.tick() else {
+            event_loop.exit();
+            return;
+        };
     }
 
     fn can_create_surfaces(&mut self, event_loop: &dyn event_loop::ActiveEventLoop) {
@@ -69,12 +78,15 @@ impl<A: Application> application::ApplicationHandler for WindowApplication<A> {
         }
 
         let window = event_loop
-            .create_window(window::WindowAttributes::from(self.attributes))
+            .create_window(WindowAttributes::from_winit_attributes(&self.attributes))
             .unwrap_or_else(|_| panic!("{}", WindowError::WindowCreation));
 
         let window = WindowBackend::from_box_winit_to_arc(window);
 
-        self.application.start(&window, &window);
+        let Err(_) = self.application.start(&window, &window) else {
+            event_loop.exit();
+            return;
+        };
 
         self.window = Some(window)
     }

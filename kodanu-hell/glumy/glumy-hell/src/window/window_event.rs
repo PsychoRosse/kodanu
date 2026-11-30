@@ -2,7 +2,7 @@ use crate::{KeyboardEvent, MouseEvent, MouseWheelEvent};
 
 use plam::{Extent, MousePosition};
 
-#[derive(Debug, Clone, Copy, PartialEq)]
+#[derive(Debug, Clone, Copy)]
 pub enum WindowEvent {
     CloseRequested,
     RedrawRequested,

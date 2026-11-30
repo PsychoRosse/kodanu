@@ -2,9 +2,9 @@ use plam::Extent;
 
 use winit::{dpi, window};
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone)]
 pub struct WindowAttributes {
-    title: &'static str,
+    title: String,
     size: Extent,
     min_size: Extent,
     maximized: bool,
@@ -14,7 +14,7 @@ pub struct WindowAttributes {
 impl Default for WindowAttributes {
     fn default() -> Self {
         Self {
-            title: "Engine",
+            title: String::from("Engine"),
             size: Extent::default(),
             min_size: Extent::default(),
             maximized: false,
@@ -24,8 +24,8 @@ impl Default for WindowAttributes {
 }
 
 impl WindowAttributes {
-    pub const fn with_title(mut self, title: &'static str) -> Self {
-        self.title = title;
+    pub fn with_title(mut self, title: &str) -> Self {
+        self.title = title.to_string();
         self
     }
 
@@ -48,20 +48,19 @@ impl WindowAttributes {
         self.decorations = decorations;
         self
     }
-}
 
-impl From<WindowAttributes> for window::WindowAttributes {
-    fn from(value: WindowAttributes) -> Self {
-        let surface_size = dpi::PhysicalSize::new(value.size.width(), value.size.height());
+    pub fn from_winit_attributes(attributes: &WindowAttributes) -> window::WindowAttributes {
+        let surface_size =
+            dpi::PhysicalSize::new(attributes.size.width(), attributes.size.height());
 
         let min_surface_size =
-            dpi::PhysicalSize::new(value.min_size.width(), value.min_size.height());
+            dpi::PhysicalSize::new(attributes.min_size.width(), attributes.min_size.height());
 
         window::WindowAttributes::default()
-            .with_title(value.title)
+            .with_title(&attributes.title)
             .with_surface_size(surface_size)
             .with_min_surface_size(min_surface_size)
-            .with_maximized(value.maximized)
-            .with_decorations(value.decorations)
+            .with_maximized(attributes.maximized)
+            .with_decorations(attributes.decorations)
     }
 }

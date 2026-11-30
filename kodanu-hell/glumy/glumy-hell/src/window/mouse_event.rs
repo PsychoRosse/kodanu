@@ -1,6 +1,6 @@
 use crate::{Button, ButtonStatus};
 
-#[derive(clama::Event, Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[derive(clama::Event, Debug, Clone, Copy)]
 pub struct MouseEvent {
     button: Button,
     state: ButtonStatus,

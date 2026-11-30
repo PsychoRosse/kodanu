@@ -1,2 +1,4 @@
-#[derive(clama::Event, Clone, Copy, PartialEq, Eq, Hash)]
+use clama::Event;
+
+#[derive(Event, Clone, Copy)]
 pub struct CloseEvent;

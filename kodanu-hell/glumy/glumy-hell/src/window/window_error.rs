@@ -1,4 +1,6 @@
-#[derive(thiserror::Error, Debug, Clone, Copy, PartialEq, Eq, Hash)]
+use thiserror::Error;
+
+#[derive(Error, Debug, Clone, Copy)]
 pub enum WindowError {
     #[error("Failed to create window")]
     WindowCreation,

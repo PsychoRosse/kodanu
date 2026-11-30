@@ -1,15 +1,14 @@
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+use raw_window_handle::{RawDisplayHandle, RawWindowHandle};
+
+#[derive(Debug, Clone, Copy)]
 pub struct SurfaceTarget {
-    raw_display: raw_window_handle::RawDisplayHandle,
-    raw_window: raw_window_handle::RawWindowHandle,
+    raw_display: RawDisplayHandle,
+    raw_window: RawWindowHandle,
 }
 
 impl SurfaceTarget {
     #[must_use]
-    pub const fn new(
-        raw_display: raw_window_handle::RawDisplayHandle,
-        raw_window: raw_window_handle::RawWindowHandle,
-    ) -> Self {
+    pub const fn new(raw_display: RawDisplayHandle, raw_window: RawWindowHandle) -> Self {
         Self {
             raw_display,
             raw_window,

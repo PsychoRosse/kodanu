@@ -1,6 +1,6 @@
 use {clama::Event, plam::Extent};
 
-#[derive(Event, Debug)]
+#[derive(Event, Debug, Clone, Copy)]
 pub struct WindowResizedEvent {
     size: Extent,
 }

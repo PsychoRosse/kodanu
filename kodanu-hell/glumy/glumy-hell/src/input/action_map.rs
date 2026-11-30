@@ -2,6 +2,7 @@ use crate::{Axis, AxisBinding, Input, Key};
 
 use std::collections::HashMap;
 
+#[derive(Debug)]
 pub struct ActionMap {
     axes: HashMap<Axis, AxisBinding>,
 }
