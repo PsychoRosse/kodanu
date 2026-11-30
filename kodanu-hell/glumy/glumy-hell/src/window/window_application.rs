@@ -49,9 +49,10 @@ impl<A: Application> application::ApplicationHandler for WindowApplication<A> {
             return;
         };
 
-        if let Err(_) = self
+        if self
             .application
             .event(event, WindowId::new(window_id.into_raw()))
+            .is_err()
         {
             event_loop.exit();
             return;
@@ -59,6 +60,7 @@ impl<A: Application> application::ApplicationHandler for WindowApplication<A> {
 
         if let WindowEvent::CloseRequested = event {
             event_loop.exit();
+            return;
         }
 
         window.redraw();
@@ -66,10 +68,10 @@ impl<A: Application> application::ApplicationHandler for WindowApplication<A> {
 
     #[inline(always)]
     fn about_to_wait(&mut self, event_loop: &dyn event_loop::ActiveEventLoop) {
-        let Err(_) = self.application.tick() else {
+        if self.application.tick().is_err() {
             event_loop.exit();
             return;
-        };
+        }
     }
 
     fn can_create_surfaces(&mut self, event_loop: &dyn event_loop::ActiveEventLoop) {
@@ -83,10 +85,10 @@ impl<A: Application> application::ApplicationHandler for WindowApplication<A> {
 
         let window = WindowBackend::from_box_winit_to_arc(window);
 
-        let Err(_) = self.application.start(&window, &window) else {
+        if self.application.start(&window, &window).is_err() {
             event_loop.exit();
             return;
-        };
+        }
 
         self.window = Some(window)
     }

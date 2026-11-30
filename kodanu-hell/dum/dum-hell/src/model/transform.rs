@@ -4,9 +4,9 @@ use clama::Component;
 
 #[derive(Component, Debug, Clone, Copy)]
 pub struct Transform {
-    position: plam::Vec3,
-    rotation: plam::Quat,
-    scale: plam::Vec3,
+    pub position: plam::Vec3,
+    pub rotation: plam::Quat,
+    pub scale: plam::Vec3,
 }
 
 impl Default for Transform {
@@ -59,6 +59,21 @@ impl Transform {
     #[inline]
     pub fn set_scale(&mut self, scale: plam::Vec3) {
         self.scale = scale;
+    }
+
+    #[inline]
+    pub fn position(&self) -> plam::Vec3 {
+        self.position
+    }
+
+    #[inline]
+    pub fn rotation(&self) -> plam::Quat {
+        self.rotation
+    }
+
+    #[inline]
+    pub fn scale(&self) -> plam::Vec3 {
+        self.scale
     }
 
     #[inline]

@@ -12,6 +12,7 @@ impl Default for Color {
 impl Color {
     pub const WHITE: Self = Self::rgb(1.0, 1.0, 1.0);
     pub const BLACK: Self = Self::rgb(0.0, 0.0, 0.0);
+    pub const GRAY: Self = Self::rgb(0.05, 0.05, 0.05);
     pub const RED: Self = Self::rgb(1.0, 0.0, 0.0);
     pub const GREEN: Self = Self::rgb(0.0, 1.0, 0.0);
     pub const BLUE: Self = Self::rgb(0.0, 0.0, 1.0);

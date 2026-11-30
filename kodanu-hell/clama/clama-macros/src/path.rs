@@ -1,5 +1,5 @@
 use {
-    proc_macro_crate::{crate_name, FoundCrate},
+    proc_macro_crate::{FoundCrate, crate_name},
     proc_macro2::{Span, TokenStream},
     quote::quote,
     syn::{Error, Result},

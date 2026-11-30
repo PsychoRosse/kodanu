@@ -14,3 +14,4 @@ path = "src/_lib.rs"
 clama.workspace = true
 dum.workspace = true
 plam.workspace = true
+glumy.workspace = true

@@ -1,6 +1,7 @@
 use glumy::{
-    Application, ApplicationError, EventLoopError, Time, WindowApplication, WindowAttributes,
-    WindowEvent, WindowEventPlugin, WindowFrontend, WindowHandle, WindowId, WindowResizedEvent,
+    Application, ApplicationError, EventLoopError, KeyboardEvent, Time, WindowApplication,
+    WindowAttributes, WindowEvent, WindowEventPlugin, WindowFrontend, WindowHandle, WindowId,
+    WindowResizedEvent,
 };
 
 use {
@@ -65,16 +66,17 @@ impl Application for Kodanu {
 
         match event {
             WindowEvent::SurfaceResized(size) => {
-                if let Some(event) = cell.get_mut_event::<WindowResizedEvent>() {
-                    event.send(WindowResizedEvent::new(size));
-                }
+                cell.get_event_mut_now::<WindowResizedEvent>()
+                    .send(WindowResizedEvent::new(size));
             }
             WindowEvent::RedrawRequested => {
                 cell.update();
 
-                if let Some(time) = cell.get_res::<Time>() {
-                    self.schduler.run_full(cell, time.delta());
-                };
+                self.schduler
+                    .run_full(cell, cell.get_res_now::<Time>().delta());
+            }
+            WindowEvent::KeyboardInput(event) => {
+                cell.get_event_mut_now::<KeyboardEvent>().send(event);
             }
             _ => {}
         }

@@ -29,7 +29,11 @@ impl MainCamera {
         self.camera.set_aspect_from_surface(extent);
     }
 
-    pub fn raw_camera(&self) -> &RawGpuCamera {
+    pub fn get(&self) -> &Camera {
+        &self.camera
+    }
+
+    pub fn raw(&self) -> &RawGpuCamera {
         &self.raw_camera
     }
 }
