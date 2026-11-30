@@ -1,4 +1,4 @@
-#[derive(thiserror::Error, Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(thiserror::Error, Debug, Clone, Copy)]
 pub enum FrameError {
     #[error("Surface validation error")]
     Validation,

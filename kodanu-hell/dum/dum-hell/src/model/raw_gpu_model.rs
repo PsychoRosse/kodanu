@@ -1,5 +1,3 @@
-#![allow(dead_code)]
-
 use crate::{ModelUniform, RawGraphicsDevice};
 
 use wgpu::util::DeviceExt;
@@ -37,6 +35,7 @@ impl RawGpuModel {
 
 impl RawGpuModel {
     #[inline]
+    #[allow(dead_code)]
     pub(crate) fn buffer(&self) -> &wgpu::Buffer {
         &self.buffer
     }

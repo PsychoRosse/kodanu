@@ -14,6 +14,7 @@ pub enum CurrentFrame<'f> {
 }
 
 impl<'f> CurrentFrame<'f> {
+    #[inline]
     pub fn is_suboptimal(&self) -> bool {
         matches!(
             self,
@@ -24,6 +25,7 @@ impl<'f> CurrentFrame<'f> {
         )
     }
 
+    #[inline]
     pub fn take(self) -> Option<RawFrame<'f>> {
         match self {
             Self::Acquired { frame, .. } => Some(frame),

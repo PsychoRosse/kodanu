@@ -1,7 +1,6 @@
-#![allow(dead_code)]
-
 #[derive(Debug)]
 pub struct RawAdapter {
+    #[allow(dead_code)]
     adapter: wgpu::Adapter,
 }
 

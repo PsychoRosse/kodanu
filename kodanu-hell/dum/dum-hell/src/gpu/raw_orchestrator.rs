@@ -1,5 +1,3 @@
-#![allow(dead_code)]
-
 use crate::{
     FrameError, Material, Mesh, OrchestratorError, RawAdapter, RawFrame, RawGlobalBindGroupLayout,
     RawGpuCamera, RawGpuInstance, RawGpuMaterial, RawGpuMesh, RawGpuModel, RawGraphicsDevice,
@@ -10,7 +8,9 @@ use crate::{
 #[derive(clama::Resource, Debug)]
 pub struct RawOrchestrator {
     surface: RawWindowSurface,
+    #[allow(dead_code)]
     instance: RawGpuInstance,
+    #[allow(dead_code)]
     adapter: RawAdapter,
     device: RawGraphicsDevice,
     pipeline: RawRenderPipeline,
@@ -99,6 +99,16 @@ impl RawOrchestrator {
 
 impl RawOrchestrator {
     #[inline]
+    #[allow(dead_code)]
+    pub(crate) fn write_buffer<T: bytemuck::Pod + bytemuck::Zeroable>(
+        &self,
+        buffer: &wgpu::Buffer,
+        data: &[T],
+    ) {
+        self.device.write_buffer(buffer, data);
+    }
+
+    #[inline]
     pub fn device(&self) -> &RawGraphicsDevice {
         &self.device
     }
@@ -164,15 +174,6 @@ impl RawOrchestrator {
     #[inline]
     pub fn reconfigure(&self) {
         self.surface.reconfigure(self.device.get());
-    }
-
-    #[inline]
-    pub fn write_buffer<T: bytemuck::Pod + bytemuck::Zeroable>(
-        &self,
-        buffer: &wgpu::Buffer,
-        data: &[T],
-    ) {
-        self.device.write_buffer(buffer, data);
     }
 
     #[inline]

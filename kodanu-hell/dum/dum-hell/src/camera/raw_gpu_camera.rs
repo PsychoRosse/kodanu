@@ -1,5 +1,3 @@
-#![allow(dead_code)]
-
 use crate::{CameraUniform, RawGraphicsDevice};
 
 use wgpu::util::DeviceExt;

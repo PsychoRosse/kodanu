@@ -7,7 +7,6 @@ pub struct RawGraphicsDevice {
 }
 
 impl RawGraphicsDevice {
-    #[inline]
     pub(crate) fn new(device: wgpu::Device, queue: wgpu::Queue) -> Self {
         Self { device, queue }
     }

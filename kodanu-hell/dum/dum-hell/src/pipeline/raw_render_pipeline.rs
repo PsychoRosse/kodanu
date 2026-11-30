@@ -51,7 +51,12 @@ impl RawRenderPipeline {
                     write_mask: wgpu::ColorWrites::ALL,
                 })],
             }),
-            primitive: wgpu::PrimitiveState::default(),
+            primitive: wgpu::PrimitiveState {
+                topology: wgpu::PrimitiveTopology::TriangleList,
+                front_face: wgpu::FrontFace::Ccw,
+                cull_mode: Some(wgpu::Face::Back),
+                ..Default::default()
+            },
             depth_stencil: None,
             multisample: wgpu::MultisampleState::default(),
             multiview_mask: None,
@@ -70,18 +75,22 @@ impl RawRenderPipeline {
 }
 
 impl RawRenderPipeline {
+    #[inline]
     pub fn raw(&self) -> &wgpu::RenderPipeline {
         &self.pipeline.raw()
     }
 
+    #[inline]
     pub fn global_layout(&self) -> &wgpu::BindGroupLayout {
         &self.global_layout.raw()
     }
 
+    #[inline]
     pub fn material_layout(&self) -> &wgpu::BindGroupLayout {
         &self.material_layout.raw()
     }
 
+    #[inline]
     pub fn object_layout(&self) -> &wgpu::BindGroupLayout {
         &self.object_layout.raw()
     }

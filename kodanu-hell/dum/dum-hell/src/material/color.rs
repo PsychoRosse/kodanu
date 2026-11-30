@@ -1,4 +1,4 @@
-#[derive(Debug, Clone, Copy, PartialEq)]
+#[derive(Debug, Clone, Copy)]
 pub struct Color {
     value: [f32; 4],
 }
@@ -33,22 +33,27 @@ impl Color {
 }
 
 impl Color {
+    #[inline]
     pub const fn value(self) -> [f32; 4] {
         self.value
     }
 
+    #[inline]
     pub const fn r(self) -> f32 {
         self.value[0]
     }
 
+    #[inline]
     pub const fn g(self) -> f32 {
         self.value[1]
     }
 
+    #[inline]
     pub const fn b(self) -> f32 {
         self.value[2]
     }
 
+    #[inline]
     pub const fn a(self) -> f32 {
         self.value[3]
     }

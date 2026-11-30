@@ -1,7 +1,6 @@
-#![allow(dead_code)]
-
 #[derive(Debug)]
 pub struct RawGpuInstance {
+    #[allow(dead_code)]
     instance: wgpu::Instance,
 }
 

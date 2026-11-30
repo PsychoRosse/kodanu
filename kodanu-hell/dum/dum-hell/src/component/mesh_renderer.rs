@@ -1,8 +1,6 @@
 use crate::{Material, Mesh};
 
-use clama::Component;
-
-#[derive(Component, Debug, Clone)]
+#[derive(clama::Component, Debug, Clone)]
 pub struct MeshRenderer {
     mesh: Mesh,
     material: Material,
@@ -15,10 +13,12 @@ impl MeshRenderer {
 }
 
 impl MeshRenderer {
+    #[inline]
     pub fn mesh(&self) -> &Mesh {
         &self.mesh
     }
 
+    #[inline]
     pub fn material(&self) -> &Material {
         &self.material
     }

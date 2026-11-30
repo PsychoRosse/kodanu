@@ -11,9 +11,9 @@ impl<'r> RawDrawPass<'r> {
     }
 }
 
-impl<'r> RawDrawPass<'r> {
+impl<'p> RawDrawPass<'p> {
     #[inline]
-    pub(crate) fn set_pipeline(&mut self, pipeline: &'r wgpu::RenderPipeline) {
+    pub(crate) fn set_pipeline(&mut self, pipeline: &'p wgpu::RenderPipeline) {
         self.raw.set_pipeline(pipeline);
     }
 

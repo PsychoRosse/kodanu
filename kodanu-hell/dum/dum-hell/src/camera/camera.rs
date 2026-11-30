@@ -1,8 +1,6 @@
 use crate::Projection;
 
-use clama::Component;
-
-#[derive(Component, Default, Debug, Clone, Copy)]
+#[derive(clama::Component, Default, Debug, Clone, Copy)]
 pub struct Camera {
     projection: Projection,
 }
