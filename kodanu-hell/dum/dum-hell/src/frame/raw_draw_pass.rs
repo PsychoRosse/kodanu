@@ -23,7 +23,7 @@ impl<'p> RawDrawPass<'p> {
     }
 
     #[inline]
-    pub fn draw(&mut self, mesh: &RawGpuMesh, model: &RawGpuModel, material: &RawGpuMaterial) {
+    pub fn draw(&mut self, mesh: &RawGpuMesh, material: &RawGpuMaterial, model: &RawGpuModel) {
         self.raw.set_bind_group(1, material.bind_group(), &[]);
         self.raw.set_bind_group(2, model.bind_group(), &[]);
 

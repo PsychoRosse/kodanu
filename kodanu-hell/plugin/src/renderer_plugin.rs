@@ -5,13 +5,13 @@ use clama::{
 };
 
 use dum::{
-    Camera, Color, Material, Mesh, MeshRenderer, RawOrchestrator, RenderPassDescriptor, Space,
+    Camera, Color, DrawPassDescriptor, Material, Mesh, MeshRenderer, RawOrchestrator, Space,
     Transform,
 };
 
 use {
     glumy::{Axis, Input, Time, WindowResizedEvent},
-    plam::Mat4,
+    plam::{Mat4, Quat, Vec3},
 };
 
 pub struct RendererPlugin;
@@ -24,6 +24,7 @@ impl Plugin for RendererPlugin {
             .with_system(Stage::Startup, demo_scene_startup_system)
             .with_system(Stage::Startup, camera_renderer_startup)
             .with_system(Stage::Update, free_camera_move_system)
+            .with_system(Stage::PreRender, update_render_target_system)
             .with_system(Stage::PreRender, render_queue_system)
             .with_system(Stage::Render, renderer_update_system);
     }
@@ -33,6 +34,15 @@ fn demo_scene_startup_system(commands: Commands) {
     commands.spawn((
         Transform::default(),
         MeshRenderer::new(Mesh::cube(), Material::new(Color::RED)),
+    ));
+
+    commands.spawn((
+        Transform::new(
+            Vec3::unchecked_new(0.0, 5.0, 0.0),
+            Quat::IDENTITY,
+            Vec3::ONE,
+        ),
+        MeshRenderer::new(Mesh::cube(), Material::new(Color::BLACK)),
     ));
 }
 
@@ -80,6 +90,15 @@ fn free_camera_move_system(
     }
 }
 
+fn update_render_target_system(
+    mut orchest: ResMut<RawOrchestrator>,
+    event: EventReader<WindowResizedEvent>,
+) {
+    for event in event.iter() {
+        orchest.update_render_target(event.size());
+    }
+}
+
 fn render_queue_system(
     mut queue: ResMut<RenderQueue>,
     orcshest: Res<RawOrchestrator>,
@@ -113,18 +132,13 @@ fn renderer_update_system(
                 camera.view_projection_matrix(transform.inverse_matrix()),
             );
 
-            frame.render_pass(
-                RenderPassDescriptor {
-                    clear_color: Color::GRAY,
-                },
-                |pass| {
-                    pass.set_camera(camera.raw());
+            frame.render_pass(DrawPassDescriptor { color: Color::GRAY }, |pass| {
+                pass.set_camera(camera.raw());
 
-                    for item in queue.iter() {
-                        pass.draw(item.mesh(), item.model(), item.material());
-                    }
-                },
-            );
+                for item in queue.iter() {
+                    pass.draw(item.mesh(), item.material(), item.model());
+                }
+            });
 
             orchest.end_frame(frame);
         }

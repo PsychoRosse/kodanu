@@ -6,5 +6,5 @@ mod render_pass_descriptor;
 
 pub use {
     current_frame::CurrentFrame, frame_error::FrameError, raw_draw_pass::RawDrawPass,
-    raw_frame::RawFrame, render_pass_descriptor::RenderPassDescriptor,
+    raw_frame::RawFrame, render_pass_descriptor::DrawPassDescriptor,
 };

@@ -1,19 +1,18 @@
 use crate::{
-    FrameError, Material, Mesh, OrchestratorError, RawAdapter, RawFrame, RawGlobalBindGroupLayout,
-    RawGpuCamera, RawGpuInstance, RawGpuMaterial, RawGpuMesh, RawGpuModel, RawGraphicsDevice,
-    RawMaterialBindGroupLayout, RawObjectBindGroupLayout, RawRenderPipeline, RawShader,
-    RawWindowSurface,
+    DepthBufferTexture, FrameError, Material, Mesh, MultiSampleTexture, OrchestratorError,
+    RawAdapter, RawFrame, RawGlobalBindGroupLayout, RawGpuCamera, RawGpuInstance, RawGpuMaterial,
+    RawGpuMesh, RawGpuModel, RawGraphicsDevice, RawMaterialBindGroupLayout,
+    RawObjectBindGroupLayout, RawRenderPipeline, RawShader, RawWindowSurface, RenderTarget,
 };
 
-#[derive(clama::Resource, Debug)]
+#[derive(clama::Resource)]
 pub struct RawOrchestrator {
     surface: RawWindowSurface,
-    #[allow(dead_code)]
-    instance: RawGpuInstance,
-    #[allow(dead_code)]
-    adapter: RawAdapter,
+    _instance: RawGpuInstance,
+    _adapter: RawAdapter,
     device: RawGraphicsDevice,
     pipeline: RawRenderPipeline,
+    target: RenderTarget,
 }
 
 impl RawOrchestrator {
@@ -77,6 +76,11 @@ impl RawOrchestrator {
 
         surface.configure(&device, &config);
 
+        let target = RenderTarget::new(
+            DepthBufferTexture::new(&device, plam::Extent::hd()),
+            MultiSampleTexture::_new(&device, plam::Extent::hd(), config.format),
+        );
+
         let global = RawGlobalBindGroupLayout::new(&device);
         let material = RawMaterialBindGroupLayout::new(&device);
         let object = RawObjectBindGroupLayout::new(&device);
@@ -89,23 +93,28 @@ impl RawOrchestrator {
 
         Ok(Self {
             surface,
-            instance,
-            adapter,
+            _instance: instance,
+            _adapter: adapter,
             device,
             pipeline,
+            target,
         })
     }
 }
 
 impl RawOrchestrator {
     #[inline]
-    #[allow(dead_code)]
-    pub(crate) fn write_buffer<T: bytemuck::Pod + bytemuck::Zeroable>(
+    pub(crate) fn _write_buffer<T: bytemuck::Pod + bytemuck::Zeroable>(
         &self,
         buffer: &wgpu::Buffer,
         data: &[T],
     ) {
         self.device.write_buffer(buffer, data);
+    }
+
+    #[inline]
+    pub fn update_render_target(&mut self, size: plam::Extent) {
+        self.target.resize(&self.device.get(), size);
     }
 
     #[inline]
@@ -148,6 +157,7 @@ impl RawOrchestrator {
             view,
             encoder,
             &self.pipeline,
+            &self.target.depth(),
             suboptimal,
         ))
     }

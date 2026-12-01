@@ -1,4 +1,4 @@
-use crate::{RawDrawPass, RawRenderPipeline, RenderPassDescriptor};
+use crate::{DepthBufferTexture, DrawPassDescriptor, RawDrawPass, RawRenderPipeline};
 
 #[derive(Debug)]
 pub struct RawFrame<'f> {
@@ -6,6 +6,7 @@ pub struct RawFrame<'f> {
     view: wgpu::TextureView,
     encoder: wgpu::CommandEncoder,
     pipeline: &'f RawRenderPipeline,
+    depth: &'f DepthBufferTexture,
     suboptimal: bool,
 }
 
@@ -16,6 +17,7 @@ impl<'f> RawFrame<'f> {
         view: wgpu::TextureView,
         encoder: wgpu::CommandEncoder,
         pipeline: &'f RawRenderPipeline,
+        depth: &'f DepthBufferTexture,
         suboptimal: bool,
     ) -> Self {
         Self {
@@ -23,6 +25,7 @@ impl<'f> RawFrame<'f> {
             view,
             encoder,
             pipeline,
+            depth,
             suboptimal,
         }
     }
@@ -35,7 +38,7 @@ impl<'f> RawFrame<'f> {
     }
 
     #[inline]
-    pub fn render_pass<F>(&mut self, descriptor: RenderPassDescriptor, callback: F)
+    pub fn render_pass<F>(&mut self, descriptor: DrawPassDescriptor, callback: F)
     where
         F: FnOnce(&mut RawDrawPass),
     {
@@ -46,11 +49,18 @@ impl<'f> RawFrame<'f> {
                 resolve_target: None,
                 depth_slice: None,
                 ops: wgpu::Operations {
-                    load: wgpu::LoadOp::Clear(descriptor.clear_color.to_wgpu()),
+                    load: wgpu::LoadOp::Clear(descriptor.color.to_wgpu()),
                     store: wgpu::StoreOp::Store,
                 },
             })],
-            depth_stencil_attachment: None,
+            depth_stencil_attachment: Some(wgpu::RenderPassDepthStencilAttachment {
+                view: self.depth.view(),
+                depth_ops: Some(wgpu::Operations {
+                    load: wgpu::LoadOp::Clear(1.0),
+                    store: wgpu::StoreOp::Store,
+                }),
+                stencil_ops: None,
+            }),
             timestamp_writes: None,
             occlusion_query_set: None,
             multiview_mask: None,
