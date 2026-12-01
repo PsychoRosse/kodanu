@@ -1,6 +1,4 @@
-use thiserror::Error;
-
-#[derive(Error, Debug, Clone, Copy)]
+#[derive(thiserror::Error, Debug, Clone, Copy)]
 pub enum EventLoopError {
     #[error("Failed to create event loop")]
     EventLoopCreation,

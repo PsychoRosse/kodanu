@@ -1,16 +1,12 @@
 use crate::{SurfaceTarget, WindowFrontend, WindowHandle, WindowHandlerError};
 
-use {
-    plam::Extent,
-    raw_window_handle::{HasDisplayHandle, HasWindowHandle},
-    std::sync::Arc,
-};
+use raw_window_handle::{HasDisplayHandle, HasWindowHandle};
 
 use winit::window;
 
 #[derive(Debug)]
 pub struct WindowBackend {
-    window: Arc<dyn window::Window>,
+    window: std::sync::Arc<dyn window::Window>,
 }
 
 impl WindowFrontend for WindowBackend {
@@ -20,10 +16,10 @@ impl WindowFrontend for WindowBackend {
     }
 
     #[inline]
-    fn size(&self) -> Extent {
+    fn size(&self) -> plam::Extent {
         let size = self.window.surface_size();
 
-        Extent::clamped(size.width, size.height)
+        plam::Extent::clamped(size.width, size.height)
     }
 }
 
@@ -48,7 +44,7 @@ impl WindowHandle for WindowBackend {
 impl WindowBackend {
     pub fn from_box_winit_to_arc(window: Box<dyn window::Window>) -> Self {
         Self {
-            window: Arc::from(window),
+            window: std::sync::Arc::from(window),
         }
     }
 }

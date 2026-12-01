@@ -32,7 +32,6 @@ pollster = "0.2.3"
 bitflags = "2.13.2"
 bytemuck = "1.25.2"
 
-miette = { version = "7.6.0", features = ["fancy"] }
 serde = { version = "1.0.229", features = ["derive"] }
 
 app = { package = "app", path = "kodanu-hell/app" }

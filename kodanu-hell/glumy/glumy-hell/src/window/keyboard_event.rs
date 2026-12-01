@@ -1,8 +1,6 @@
 use crate::{Key, KeyStatus};
 
-use clama::Event;
-
-#[derive(Event, Debug, Clone, Copy)]
+#[derive(clama::Event, Debug, Clone, Copy)]
 pub struct KeyboardEvent {
     key: Key,
     state: KeyStatus,

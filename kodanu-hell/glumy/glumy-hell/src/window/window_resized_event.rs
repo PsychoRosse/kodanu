@@ -1,16 +1,20 @@
-use {clama::Event, plam::Extent};
-
-#[derive(Event, Debug, Clone, Copy)]
+#[derive(clama::Event, Debug, Clone, Copy)]
 pub struct WindowResizedEvent {
-    size: Extent,
+    size: plam::Extent,
 }
 
 impl WindowResizedEvent {
-    pub fn new(size: Extent) -> Self {
+    #[inline]
+    #[must_use]
+    pub fn new(size: plam::Extent) -> Self {
         Self { size }
     }
+}
 
-    pub fn size(&self) -> Extent {
+impl WindowResizedEvent {
+    #[inline]
+    #[must_use]
+    pub fn size(&self) -> plam::Extent {
         self.size
     }
 }

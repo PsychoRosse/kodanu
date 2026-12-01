@@ -1,14 +1,12 @@
-use {clama::Event, plam::MousePosition};
-
-#[derive(Event, Debug, Clone, Copy)]
+#[derive(clama::Event, Debug, Clone, Copy)]
 pub struct MousePositionEvent {
-    position: MousePosition,
+    position: plam::MousePosition,
 }
 
 impl MousePositionEvent {
     #[inline]
     #[must_use]
-    pub fn new(position: MousePosition) -> Self {
+    pub fn new(position: plam::MousePosition) -> Self {
         Self { position }
     }
 }
@@ -16,7 +14,7 @@ impl MousePositionEvent {
 impl MousePositionEvent {
     #[inline]
     #[must_use]
-    pub fn position(&self) -> MousePosition {
+    pub fn position(&self) -> plam::MousePosition {
         self.position
     }
 }

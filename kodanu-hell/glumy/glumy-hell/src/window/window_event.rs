@@ -1,14 +1,12 @@
 use crate::{KeyboardEvent, MouseEvent, MouseWheelEvent};
 
-use plam::{Extent, MousePosition};
-
 #[derive(Debug, Clone, Copy)]
 pub enum WindowEvent {
     CloseRequested,
     RedrawRequested,
-    SurfaceResized(Extent),
+    SurfaceResized(plam::Extent),
     KeyboardInput(KeyboardEvent),
     MouseInput(MouseEvent),
-    PointerMoved(MousePosition),
+    PointerMoved(plam::MousePosition),
     MouseWheel(MouseWheelEvent),
 }

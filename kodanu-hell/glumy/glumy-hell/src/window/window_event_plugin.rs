@@ -3,21 +3,19 @@ use crate::{
     WindowResizedEvent,
 };
 
-pub use clama::{EventBuffer, Plugin, Registry};
-
 pub struct WindowEventPlugin;
 
-impl Plugin for WindowEventPlugin {
-    fn build(&self, registry: &mut impl Registry) {
+impl clama::Plugin for WindowEventPlugin {
+    fn build(&self, registry: &mut impl clama::Registry) {
         registry
-            .with_event(EventBuffer::<CloseEvent>::default())
-            .with_event(EventBuffer::<RedrawEvent>::default())
-            .with_event(EventBuffer::<WindowResizedEvent>::default());
+            .with_event(clama::EventBuffer::<CloseEvent>::default())
+            .with_event(clama::EventBuffer::<RedrawEvent>::default())
+            .with_event(clama::EventBuffer::<WindowResizedEvent>::default());
 
         registry
-            .with_event(EventBuffer::<KeyboardEvent>::default())
-            .with_event(EventBuffer::<MouseEvent>::default())
-            .with_event(EventBuffer::<MousePositionEvent>::default())
-            .with_event(EventBuffer::<MouseWheelEvent>::default());
+            .with_event(clama::EventBuffer::<KeyboardEvent>::default())
+            .with_event(clama::EventBuffer::<MouseEvent>::default())
+            .with_event(clama::EventBuffer::<MousePositionEvent>::default())
+            .with_event(clama::EventBuffer::<MouseWheelEvent>::default());
     }
 }

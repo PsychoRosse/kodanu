@@ -1,6 +1,4 @@
-use thiserror::Error;
-
-#[derive(Error, Debug, Clone, Copy)]
+#[derive(thiserror::Error, Debug, Clone, Copy)]
 pub enum WindowHandlerError {
     #[error("Failed to get window handle")]
     RawWindowHandle,

@@ -1,12 +1,6 @@
-use {
-    app::Kodanu,
-    glumy::{EventLoopError, WindowAttributes, WindowPlugin},
-    plugin::RendererPlugin,
-};
-
-fn main() -> Result<(), EventLoopError> {
-    Kodanu::default()
-        .with_plugin(WindowPlugin)
-        .with_plugin(RendererPlugin)
-        .run_from(WindowAttributes::default())
+fn main() -> Result<(), glumy::EventLoopError> {
+    app::Kodanu::default()
+        .with_plugin(glumy::WindowPlugin)
+        .with_plugin(plugin::RendererPlugin)
+        .run_from(glumy::WindowAttributes::default())
 }
