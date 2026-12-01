@@ -33,6 +33,24 @@ impl Transform {
 impl Transform {
     #[inline]
     #[must_use]
+    pub fn from_position(position: plam::Vec3) -> Self {
+        Self::new(position, plam::Quat::IDENTITY, plam::Vec3::ONE)
+    }
+
+    #[inline]
+    #[must_use]
+    pub fn from_rotation(rotation: plam::Quat) -> Self {
+        Self::new(plam::Vec3::ZERO, rotation, plam::Vec3::ONE)
+    }
+
+    #[inline]
+    #[must_use]
+    pub fn from_scale(scale: plam::Vec3) -> Self {
+        Self::new(plam::Vec3::ZERO, plam::Quat::IDENTITY, scale)
+    }
+
+    #[inline]
+    #[must_use]
     pub fn matrix(&self) -> plam::Mat4 {
         plam::Mat4::unchecked_from_scale_rotation_translation(
             self.scale,

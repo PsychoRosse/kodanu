@@ -21,7 +21,11 @@ impl RawGlobalBindGroupLayout {
 
         Self { raw }
     }
+}
 
+impl RawGlobalBindGroupLayout {
+    #[inline]
+    #[must_use]
     pub(crate) fn raw(&self) -> &wgpu::BindGroupLayout {
         &self.raw
     }

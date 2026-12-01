@@ -1,11 +1,10 @@
 #[derive(Debug)]
 pub struct RawAdapter {
-    #[allow(dead_code)]
-    adapter: wgpu::Adapter,
+    _adapter: wgpu::Adapter,
 }
 
 impl RawAdapter {
-    pub(crate) fn new(adapter: wgpu::Adapter) -> Self {
-        Self { adapter }
+    pub(crate) fn new(_adapter: wgpu::Adapter) -> Self {
+        Self { _adapter }
     }
 }

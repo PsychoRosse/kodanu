@@ -1,11 +1,10 @@
 #[derive(Debug)]
 pub struct RawGpuInstance {
-    #[allow(dead_code)]
-    instance: wgpu::Instance,
+    _instance: wgpu::Instance,
 }
 
 impl RawGpuInstance {
-    pub(crate) fn new(instance: wgpu::Instance) -> Self {
-        Self { instance }
+    pub(crate) fn new(_instance: wgpu::Instance) -> Self {
+        Self { _instance }
     }
 }

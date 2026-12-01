@@ -2,9 +2,9 @@ use crate::MultiSampleTexture;
 
 #[derive(Debug)]
 pub struct DepthBufferTexture {
-    _texture: wgpu::Texture,
-    _view: wgpu::TextureView,
-    _size: plam::Extent,
+    texture: wgpu::Texture,
+    view: wgpu::TextureView,
+    size: plam::Extent,
 }
 
 impl DepthBufferTexture {
@@ -12,12 +12,12 @@ impl DepthBufferTexture {
 }
 
 impl DepthBufferTexture {
-    pub(crate) fn new(device: &wgpu::Device, _size: plam::Extent) -> Self {
-        let _texture = device.create_texture(&wgpu::TextureDescriptor {
+    pub(crate) fn new(device: &wgpu::Device, size: plam::Extent) -> Self {
+        let texture = device.create_texture(&wgpu::TextureDescriptor {
             label: Some("Depth Buffer Texture"),
             size: wgpu::Extent3d {
-                width: _size.width(),
-                height: _size.height(),
+                width: size.width(),
+                height: size.height(),
                 depth_or_array_layers: 1,
             },
             mip_level_count: 1,
@@ -28,12 +28,12 @@ impl DepthBufferTexture {
             view_formats: &[],
         });
 
-        let _view = _texture.create_view(&wgpu::TextureViewDescriptor::default());
+        let view = texture.create_view(&wgpu::TextureViewDescriptor::default());
 
         Self {
-            _texture,
-            _view,
-            _size,
+            texture,
+            view,
+            size,
         }
     }
 }
@@ -41,17 +41,17 @@ impl DepthBufferTexture {
 impl DepthBufferTexture {
     #[inline]
     pub fn texture(&self) -> &wgpu::Texture {
-        &self._texture
+        &self.texture
     }
 
     #[inline]
     pub fn view(&self) -> &wgpu::TextureView {
-        &self._view
+        &self.view
     }
 
     #[inline]
-    pub(crate) fn _resize(&mut self, device: &wgpu::Device, size: plam::Extent) {
-        if self._size == size {
+    pub(crate) fn resize(&mut self, device: &wgpu::Device, size: plam::Extent) {
+        if self.size == size {
             return;
         }
 

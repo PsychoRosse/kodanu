@@ -1,54 +1,59 @@
 #[derive(Debug)]
 pub struct MultiSampleTexture {
     _texture: wgpu::Texture,
-    _view: wgpu::TextureView,
-    _size: plam::Extent,
-    _format: wgpu::TextureFormat,
+    view: wgpu::TextureView,
+    format: wgpu::TextureFormat,
+    size: plam::Extent,
 }
 
 impl MultiSampleTexture {
-    pub const DEFAULT_SAMPLE_COUNT: u32 = 1;
+    pub const DEFAULT_SAMPLE_COUNT: u32 = 4;
 }
 
 impl MultiSampleTexture {
-    pub(crate) fn _new(
+    pub(crate) fn new(
         device: &wgpu::Device,
-        _size: plam::Extent,
-        _format: wgpu::TextureFormat,
+        size: plam::Extent,
+        format: wgpu::TextureFormat,
     ) -> Self {
         let _texture = device.create_texture(&wgpu::TextureDescriptor {
-            label: Some("MSAA Texture"),
+            label: Some("Msaa Texture"),
             size: wgpu::Extent3d {
-                width: _size.width(),
-                height: _size.height(),
+                width: size.width(),
+                height: size.height(),
                 depth_or_array_layers: 1,
             },
             mip_level_count: 1,
             sample_count: Self::DEFAULT_SAMPLE_COUNT,
             dimension: wgpu::TextureDimension::D2,
-            format: _format,
+            format,
             usage: wgpu::TextureUsages::RENDER_ATTACHMENT,
             view_formats: &[],
         });
 
-        let _view = _texture.create_view(&wgpu::TextureViewDescriptor::default());
+        let view = _texture.create_view(&wgpu::TextureViewDescriptor::default());
 
         Self {
             _texture,
-            _view,
-            _size,
-            _format,
+            view,
+            size,
+            format,
         }
     }
 }
 
 impl MultiSampleTexture {
     #[inline]
-    pub(crate) fn _resize(&mut self, device: &wgpu::Device, size: plam::Extent) {
-        if self._size == size {
+    pub(crate) fn resize(&mut self, device: &wgpu::Device, size: plam::Extent) {
+        if self.size == size {
             return;
         }
 
-        *self = Self::_new(device, size, self._format);
+        *self = Self::new(device, size, self.format);
+    }
+
+    #[inline]
+    pub(crate) fn view(&self) -> &wgpu::TextureView {
+        &self.view
     }
 }

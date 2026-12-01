@@ -1,4 +1,6 @@
-use crate::{DepthBufferTexture, DrawPassDescriptor, RawDrawPass, RawRenderPipeline};
+use crate::{
+    DepthBufferTexture, DrawPassDescriptor, MultiSampleTexture, RawDrawPass, RawRenderPipeline,
+};
 
 #[derive(Debug)]
 pub struct RawFrame<'f> {
@@ -7,6 +9,7 @@ pub struct RawFrame<'f> {
     encoder: wgpu::CommandEncoder,
     pipeline: &'f RawRenderPipeline,
     depth: &'f DepthBufferTexture,
+    msaa: &'f MultiSampleTexture,
     suboptimal: bool,
 }
 
@@ -18,6 +21,7 @@ impl<'f> RawFrame<'f> {
         encoder: wgpu::CommandEncoder,
         pipeline: &'f RawRenderPipeline,
         depth: &'f DepthBufferTexture,
+        msaa: &'f MultiSampleTexture,
         suboptimal: bool,
     ) -> Self {
         Self {
@@ -26,6 +30,7 @@ impl<'f> RawFrame<'f> {
             encoder,
             pipeline,
             depth,
+            msaa,
             suboptimal,
         }
     }
@@ -45,8 +50,8 @@ impl<'f> RawFrame<'f> {
         let inner = self.encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
             label: Some("Render Pass"),
             color_attachments: &[Some(wgpu::RenderPassColorAttachment {
-                view: &self.view,
-                resolve_target: None,
+                view: self.msaa.view(),
+                resolve_target: Some(&self.view),
                 depth_slice: None,
                 ops: wgpu::Operations {
                     load: wgpu::LoadOp::Clear(descriptor.color.to_wgpu()),

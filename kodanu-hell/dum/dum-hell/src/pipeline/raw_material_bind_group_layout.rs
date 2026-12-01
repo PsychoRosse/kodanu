@@ -21,7 +21,9 @@ impl RawMaterialBindGroupLayout {
 
         Self { raw }
     }
+}
 
+impl RawMaterialBindGroupLayout {
     pub(crate) fn raw(&self) -> &wgpu::BindGroupLayout {
         &self.raw
     }

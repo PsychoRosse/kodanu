@@ -10,6 +10,7 @@ pub struct RawGpuMesh {
 }
 
 impl RawGpuMesh {
+    #[inline]
     pub fn new(device: &wgpu::Device, mesh: &Mesh) -> Self {
         let vertex_buffer = device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
             label: Some("Vertex Buffer"),

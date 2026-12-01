@@ -9,6 +9,7 @@ pub struct RawGpuMaterial {
 }
 
 impl RawGpuMaterial {
+    #[inline]
     pub fn new(device: &wgpu::Device, layout: &wgpu::BindGroupLayout, material: &Material) -> Self {
         let buffer = device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
             label: Some("Material Buffer"),

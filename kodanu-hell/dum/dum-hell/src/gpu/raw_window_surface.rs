@@ -1,5 +1,3 @@
-#![allow(dead_code)]
-
 #[derive(Debug)]
 pub struct RawWindowSurface {
     surface: wgpu::Surface<'static>,
@@ -14,7 +12,7 @@ impl RawWindowSurface {
 
 impl RawWindowSurface {
     #[inline]
-    pub(crate) fn size(&self) -> plam::Extent {
+    pub(crate) fn _size(&self) -> plam::Extent {
         plam::Extent::clamped(self.config.width, self.config.height)
     }
 
@@ -25,7 +23,7 @@ impl RawWindowSurface {
     }
 
     #[inline]
-    pub(crate) fn resize(&mut self, size: plam::Extent, device: &wgpu::Device) {
+    pub(crate) fn _resize(&mut self, size: plam::Extent, device: &wgpu::Device) {
         self.config.width = size.width();
         self.config.height = size.height();
 

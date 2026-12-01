@@ -9,6 +9,7 @@ pub struct RawGpuCamera {
 }
 
 impl RawGpuCamera {
+    #[inline]
     pub(crate) fn new(
         device: &wgpu::Device,
         layout: &wgpu::BindGroupLayout,

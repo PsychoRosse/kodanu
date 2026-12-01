@@ -20,8 +20,12 @@ impl RawRenderPipelineLayout {
 
         Self { raw }
     }
+}
 
-    pub(crate) fn get(&self) -> &wgpu::PipelineLayout {
+impl RawRenderPipelineLayout {
+    #[inline]
+    #[must_use]
+    pub(crate) fn raw(&self) -> &wgpu::PipelineLayout {
         &self.raw
     }
 }

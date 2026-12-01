@@ -34,7 +34,7 @@ impl RawRenderPipeline {
 
         let pipeline = device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
             label: Some("Render Pipeline"),
-            layout: Some(layout.get()),
+            layout: Some(layout.raw()),
             vertex: wgpu::VertexState {
                 module: &vertex,
                 entry_point: Some("vs_main"),
@@ -64,7 +64,11 @@ impl RawRenderPipeline {
                 stencil: wgpu::StencilState::default(),
                 bias: wgpu::DepthBiasState::default(),
             }),
-            multisample: wgpu::MultisampleState::default(),
+            multisample: wgpu::MultisampleState {
+                count: 4,
+                mask: !0,
+                alpha_to_coverage_enabled: false,
+            },
             multiview_mask: None,
             cache: None,
         });

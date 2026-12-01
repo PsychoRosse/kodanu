@@ -78,7 +78,7 @@ impl RawOrchestrator {
 
         let target = RenderTarget::new(
             DepthBufferTexture::new(&device, plam::Extent::hd()),
-            MultiSampleTexture::_new(&device, plam::Extent::hd(), config.format),
+            MultiSampleTexture::new(&device, plam::Extent::hd(), config.format),
         );
 
         let global = RawGlobalBindGroupLayout::new(&device);
@@ -158,6 +158,7 @@ impl RawOrchestrator {
             encoder,
             &self.pipeline,
             &self.target.depth(),
+            &self.target.msaa(),
             suboptimal,
         ))
     }

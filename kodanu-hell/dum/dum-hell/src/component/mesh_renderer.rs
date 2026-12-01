@@ -7,6 +7,7 @@ pub struct MeshRenderer {
 }
 
 impl MeshRenderer {
+    #[inline]
     pub fn new(mesh: Mesh, material: Material) -> Self {
         Self { mesh, material }
     }

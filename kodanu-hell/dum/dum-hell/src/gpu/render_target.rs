@@ -15,8 +15,8 @@ impl RenderTarget {
 impl RenderTarget {
     #[inline]
     pub fn resize(&mut self, device: &wgpu::Device, size: plam::Extent) {
-        self.depth._resize(device, size);
-        self.msaa._resize(device, size);
+        self.depth.resize(device, size);
+        self.msaa.resize(device, size);
     }
 
     #[inline]
