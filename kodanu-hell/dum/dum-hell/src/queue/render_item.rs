@@ -40,6 +40,6 @@ impl RenderItem {
     #[inline]
     #[must_use]
     pub const fn pipeline(&self) -> &RawRenderPipeline {
-        &self.material.pipeline()
+        self.material.pipeline()
     }
 }

@@ -12,7 +12,6 @@ impl RenderQueue {
     }
 
     #[inline]
-    #[must_use]
     pub fn iter(&self) -> std::slice::Iter<'_, RenderItem> {
         self.items.iter()
     }

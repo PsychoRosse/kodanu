@@ -154,8 +154,8 @@ impl RawOrchestrator {
             output,
             view,
             encoder,
-            &self.target.depth(),
-            &self.target.msaa(),
+            self.target.depth(),
+            self.target.msaa(),
             suboptimal,
         ))
     }
@@ -176,7 +176,7 @@ impl RawOrchestrator {
     #[inline]
     pub fn resize(&mut self, size: plam::Extent) {
         self.surface.set_size(size);
-        self.target.resize(&self.device.get(), size);
+        self.target.resize(self.device.get(), size);
         self.surface.reconfigure(self.device.get());
     }
 
@@ -187,17 +187,17 @@ impl RawOrchestrator {
 
     #[inline]
     pub fn create_gpu_model(&self, mat4: plam::Mat4) -> RawGpuModel {
-        self.device.create_gpu_model(mat4, &self.object.raw())
+        self.device.create_gpu_model(mat4, self.object.raw())
     }
 
     #[inline]
     pub fn create_gpu_material(&self, material: &Material, shader: &Shader) -> RawGpuMaterial {
         self.device
-            .create_gpu_material(&self.surface.config(), material, shader)
+            .create_gpu_material(self.surface.config(), material, shader)
     }
 
     #[inline]
     pub fn create_gpu_camera(&self, mat4: plam::Mat4) -> RawGpuCamera {
-        self.device.create_gpu_camera(mat4, &self.global.raw())
+        self.device.create_gpu_camera(mat4, self.global.raw())
     }
 }

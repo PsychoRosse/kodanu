@@ -7,7 +7,7 @@ impl MouseWheelEvent {
     #[inline]
     #[must_use]
     pub fn from_mouse_scroll(scroll: plam::MouseScroll) -> Self {
-        Self { scroll: scroll }
+        Self { scroll }
     }
 
     #[inline]

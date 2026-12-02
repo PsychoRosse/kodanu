@@ -70,7 +70,6 @@ impl<A: Application> application::ApplicationHandler for WindowApplication<A> {
     fn about_to_wait(&mut self, event_loop: &dyn event_loop::ActiveEventLoop) {
         if self.application.tick().is_err() {
             event_loop.exit();
-            return;
         }
     }
 

@@ -14,13 +14,13 @@ impl Shader {
 impl Shader {
     #[inline]
     #[must_use]
-    pub fn vertex(&self) -> &str {
-        &self.vertex
+    pub fn vertex(&self) -> &'static str {
+        self.vertex
     }
 
     #[inline]
     #[must_use]
-    pub fn fragment(&self) -> &str {
-        &self.fragment
+    pub fn fragment(&self) -> &'static str {
+        self.fragment
     }
 }

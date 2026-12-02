@@ -95,24 +95,24 @@ impl RawRenderPipeline {
     #[inline]
     #[must_use]
     pub const fn raw(&self) -> &wgpu::RenderPipeline {
-        &self.pipeline.raw()
+        self.pipeline.raw()
     }
 
     #[inline]
     #[must_use]
     pub const fn global_layout(&self) -> &wgpu::BindGroupLayout {
-        &self.global.raw()
+        self.global.raw()
     }
 
     #[inline]
     #[must_use]
     pub const fn material_layout(&self) -> &wgpu::BindGroupLayout {
-        &self.material.raw()
+        self.material.raw()
     }
 
     #[inline]
     #[must_use]
     pub const fn object_layout(&self) -> &wgpu::BindGroupLayout {
-        &self.object.raw()
+        self.object.raw()
     }
 }
