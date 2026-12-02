@@ -31,27 +31,33 @@ impl Plugin for RendererPlugin {
 }
 
 fn demo_scene_startup_system(commands: Commands) {
-    // commands.spawn((
-    //     Transform::default(),
-    //     MeshRenderer::new(
-    //         Mesh::cube(),
-    //         Material::new(Color::RED),
-    //         Shader::new(vertex, fragment),
-    //     ),
-    // ));
+    commands.spawn((
+        Transform::default(),
+        MeshRenderer::new(
+            Mesh::cube(),
+            Material::new(Color::RED),
+            Shader::new(
+                include_str!("../../../kodanu-resources/wgsl/vertex.wgsl"),
+                include_str!("../../../kodanu-resources/wgsl/fragment.wgsl"),
+            ),
+        ),
+    ));
 
-    // commands.spawn((
-    //     Transform::new(
-    //         Vec3::unchecked_new(0.0, 5.0, 0.0),
-    //         Quat::IDENTITY,
-    //         Vec3::ONE,
-    //     ),
-    //     MeshRenderer::new(
-    //         Mesh::cube(),
-    //         Material::new(Color::BLACK),
-    //         Shader::new(vertex, fragment),
-    //     ),
-    // ));
+    commands.spawn((
+        Transform::new(
+            Vec3::unchecked_new(0.0, 2.0, 0.0),
+            Quat::IDENTITY,
+            Vec3::ONE,
+        ),
+        MeshRenderer::new(
+            Mesh::cube(),
+            Material::new(Color::BLACK),
+            Shader::new(
+                include_str!("../../../kodanu-resources/wgsl/vertex.wgsl"),
+                include_str!("../../../kodanu-resources/wgsl/fragment.wgsl"),
+            ),
+        ),
+    ));
 }
 
 fn camera_renderer_startup(commands: Commands, orcshest: Res<RawOrchestrator>) {
@@ -103,7 +109,7 @@ fn update_render_target_system(
     event: EventReader<WindowResizedEvent>,
 ) {
     for event in event.iter() {
-        orchest.update_render_target(event.size());
+        orchest.resize(event.size());
     }
 }
 

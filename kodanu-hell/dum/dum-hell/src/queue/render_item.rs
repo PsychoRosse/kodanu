@@ -1,5 +1,6 @@
 use crate::{RawGpuMaterial, RawGpuMesh, RawGpuModel, RawRenderPipeline};
 
+#[derive(Debug)]
 pub struct RenderItem {
     mesh: RawGpuMesh,
     model: RawGpuModel,

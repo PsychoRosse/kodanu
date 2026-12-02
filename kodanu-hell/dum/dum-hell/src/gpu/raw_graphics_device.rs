@@ -1,6 +1,4 @@
-use crate::{
-    Material, Mesh, RawGpuCamera, RawGpuMaterial, RawGpuMesh, RawGpuModel, RawShader, Shader,
-};
+use crate::{Material, Mesh, RawGpuCamera, RawGpuMaterial, RawGpuMesh, RawGpuModel, Shader};
 
 #[derive(Debug)]
 pub struct RawGraphicsDevice {
@@ -9,6 +7,7 @@ pub struct RawGraphicsDevice {
 }
 
 impl RawGraphicsDevice {
+    #[must_use]
     pub(crate) const fn new(device: wgpu::Device, queue: wgpu::Queue) -> Self {
         Self { device, queue }
     }
@@ -79,18 +78,5 @@ impl RawGraphicsDevice {
         camera_bind_group_layout: &wgpu::BindGroupLayout,
     ) -> RawGpuCamera {
         RawGpuCamera::new(&self.device, camera_bind_group_layout, mat4)
-    }
-
-    #[inline]
-    #[must_use]
-    pub fn create_shader(&self, label: Option<&str>, source: &str) -> RawShader {
-        let shader = self
-            .device
-            .create_shader_module(wgpu::ShaderModuleDescriptor {
-                label,
-                source: wgpu::ShaderSource::Wgsl(source.into()),
-            });
-
-        RawShader::new(shader)
     }
 }

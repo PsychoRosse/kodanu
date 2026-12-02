@@ -1,8 +1,6 @@
 use crate::Space;
 
-use clama::Component;
-
-#[derive(Component, Debug, Clone, Copy)]
+#[derive(clama::Component, Debug, Clone, Copy)]
 pub struct Transform {
     pub position: plam::Vec3,
     pub rotation: plam::Quat,

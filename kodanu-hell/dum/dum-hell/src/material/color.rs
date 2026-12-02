@@ -67,6 +67,7 @@ impl Color {
 }
 
 impl Color {
+    #[must_use]
     pub(crate) const fn to_wgpu(self) -> wgpu::Color {
         wgpu::Color {
             r: self.value[0] as f64,

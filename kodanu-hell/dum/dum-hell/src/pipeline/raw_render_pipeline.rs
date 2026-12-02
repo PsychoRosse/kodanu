@@ -1,6 +1,6 @@
 use crate::{
     RawGlobalBindGroupLayout, RawGraphicsipeline, RawMaterialBindGroupLayout,
-    RawObjectBindGroupLayout, RawRenderPipelineLayout, Vertex,
+    RawObjectBindGroupLayout, Vertex,
 };
 
 #[derive(Debug)]
@@ -23,7 +23,11 @@ impl RawRenderPipeline {
         let material = RawMaterialBindGroupLayout::new(device);
         let object = RawObjectBindGroupLayout::new(device);
 
-        let layout = RawRenderPipelineLayout::new(&device, &global, &material, &object);
+        let layout = device.create_pipeline_layout(&wgpu::PipelineLayoutDescriptor {
+            label: Some("Render Pipeline Layout"),
+            bind_group_layouts: &[Some(global.raw()), Some(material.raw()), Some(object.raw())],
+            immediate_size: 0,
+        });
 
         let vertex = device.create_shader_module(wgpu::ShaderModuleDescriptor {
             label: Some("Vertex Shader"),
@@ -37,7 +41,7 @@ impl RawRenderPipeline {
 
         let pipeline = device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
             label: Some("Render Pipeline"),
-            layout: Some(layout.raw()),
+            layout: Some(&layout),
             vertex: wgpu::VertexState {
                 module: &vertex,
                 entry_point: Some("vs_main"),

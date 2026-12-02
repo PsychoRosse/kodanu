@@ -7,6 +7,7 @@ pub struct RawDrawPass<'p> {
 
 impl<'r> RawDrawPass<'r> {
     #[inline]
+    #[must_use]
     pub(crate) const fn new(raw: wgpu::RenderPass<'r>) -> Self {
         Self { raw }
     }

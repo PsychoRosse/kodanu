@@ -4,6 +4,7 @@ pub struct RawGlobalBindGroupLayout {
 }
 
 impl RawGlobalBindGroupLayout {
+    #[must_use]
     pub fn new(device: &wgpu::Device) -> Self {
         let raw = device.create_bind_group_layout(&wgpu::BindGroupLayoutDescriptor {
             label: Some("Global Bind Group Layout"),

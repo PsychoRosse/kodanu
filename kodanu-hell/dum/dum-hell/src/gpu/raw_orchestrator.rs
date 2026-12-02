@@ -2,7 +2,7 @@ use crate::{
     DepthBufferTexture, FrameError, Material, Mesh, MultiSampleTexture, OrchestratorError,
     RawAdapter, RawFrame, RawGlobalBindGroupLayout, RawGpuCamera, RawGpuInstance, RawGpuMaterial,
     RawGpuMesh, RawGpuModel, RawGraphicsDevice, RawMaterialBindGroupLayout,
-    RawObjectBindGroupLayout, RawShader, RawWindowSurface, RenderTarget, Shader,
+    RawObjectBindGroupLayout, RawWindowSurface, RenderTarget, Shader,
 };
 
 #[derive(clama::Resource)]
@@ -116,11 +116,6 @@ impl RawOrchestrator {
     }
 
     #[inline]
-    pub fn update_render_target(&mut self, size: plam::Extent) {
-        self.target.resize(&self.device.get(), size);
-    }
-
-    #[inline]
     pub const fn device(&self) -> &RawGraphicsDevice {
         &self.device
     }
@@ -174,24 +169,15 @@ impl RawOrchestrator {
         self.device.present(texture, encoder);
 
         if suboptimal {
-            self.reconfigure();
+            self.surface.reconfigure(self.device.get());
         }
     }
 
     #[inline]
     pub fn resize(&mut self, size: plam::Extent) {
         self.surface.set_size(size);
+        self.target.resize(&self.device.get(), size);
         self.surface.reconfigure(self.device.get());
-    }
-
-    #[inline]
-    pub fn reconfigure(&self) {
-        self.surface.reconfigure(self.device.get());
-    }
-
-    #[inline]
-    pub fn create_shader(&self, label: Option<&str>, path: &str) -> RawShader {
-        self.device.create_shader(label, path)
     }
 
     #[inline]

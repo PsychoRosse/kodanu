@@ -2,7 +2,7 @@ use crate::{ModelUniform, RawGraphicsDevice};
 
 use wgpu::util::DeviceExt;
 
-#[derive(Debug, Clone)]
+#[derive(Debug)]
 pub struct RawGpuModel {
     buffer: wgpu::Buffer,
     bind_group: wgpu::BindGroup,

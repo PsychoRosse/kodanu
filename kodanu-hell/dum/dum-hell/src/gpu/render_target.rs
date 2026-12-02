@@ -7,6 +7,7 @@ pub struct RenderTarget {
 }
 
 impl RenderTarget {
+    #[must_use]
     pub const fn new(depth: DepthBufferTexture, msaa: MultiSampleTexture) -> Self {
         Self { depth, msaa }
     }
