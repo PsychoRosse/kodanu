@@ -4,13 +4,16 @@ pub struct RawGraphicsipeline {
 }
 
 impl RawGraphicsipeline {
-    pub(crate) fn new(raw: wgpu::RenderPipeline) -> Self {
+    #[must_use]
+    pub(crate) const fn new(raw: wgpu::RenderPipeline) -> Self {
         Self { raw }
     }
 }
 
 impl RawGraphicsipeline {
-    pub(crate) fn raw(&self) -> &wgpu::RenderPipeline {
+    #[inline]
+    #[must_use]
+    pub(crate) const fn raw(&self) -> &wgpu::RenderPipeline {
         &self.raw
     }
 }

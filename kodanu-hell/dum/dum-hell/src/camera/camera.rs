@@ -6,11 +6,15 @@ pub struct Camera {
 }
 
 impl Camera {
-    pub fn from_projection(projection: Projection) -> Self {
+    #[must_use]
+    pub const fn from_projection(projection: Projection) -> Self {
         Self { projection }
     }
+}
 
-    pub fn set_aspect_from_surface(&mut self, size: plam::Extent) {
+impl Camera {
+    #[inline]
+    pub const fn set_aspect_from_surface(&mut self, size: plam::Extent) {
         let aspect = size.aspect_ratio();
 
         match &mut self.projection {
@@ -21,16 +25,19 @@ impl Camera {
 
 impl Camera {
     #[inline]
-    pub fn view_projection_matrix(&self, view_matrix: plam::Mat4) -> plam::Mat4 {
-        self.projection.projection_matrix() * view_matrix
+    #[must_use]
+    pub fn view_projection_matrix(&self, view: plam::Mat4) -> plam::Mat4 {
+        self.projection.projection_matrix() * view
     }
 
     #[inline]
+    #[must_use]
     pub fn projection_matrix(&self) -> plam::Mat4 {
         self.projection.projection_matrix()
     }
 
     #[inline]
+    #[must_use]
     pub const fn projection(&self) -> Projection {
         self.projection
     }

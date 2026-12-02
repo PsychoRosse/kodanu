@@ -4,7 +4,8 @@ pub struct RawGpuInstance {
 }
 
 impl RawGpuInstance {
-    pub(crate) fn new(_instance: wgpu::Instance) -> Self {
+    #[must_use]
+    pub(crate) const fn new(_instance: wgpu::Instance) -> Self {
         Self { _instance }
     }
 }

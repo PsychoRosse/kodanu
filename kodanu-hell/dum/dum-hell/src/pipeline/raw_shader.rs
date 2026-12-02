@@ -4,7 +4,8 @@ pub struct RawShader {
 }
 
 impl RawShader {
-    pub(crate) fn new(_raw: wgpu::ShaderModule) -> Self {
+    #[must_use]
+    pub(crate) const fn new(_raw: wgpu::ShaderModule) -> Self {
         Self { _raw }
     }
 }
@@ -12,7 +13,7 @@ impl RawShader {
 impl RawShader {
     #[inline]
     #[must_use]
-    pub(crate) fn _raw(&self) -> &wgpu::ShaderModule {
+    pub(crate) const fn _raw(&self) -> &wgpu::ShaderModule {
         &self._raw
     }
 }

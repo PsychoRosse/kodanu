@@ -6,7 +6,8 @@ pub struct ModelUniform {
 
 impl ModelUniform {
     #[inline]
-    pub fn from_mat4(model: plam::Mat4) -> Self {
+    #[must_use]
+    pub const fn from_mat4(model: plam::Mat4) -> Self {
         Self {
             model: model.to_cols_array_2d(),
         }

@@ -1,26 +1,39 @@
-use crate::{Material, Mesh};
+use crate::{Material, Mesh, Shader};
 
 #[derive(clama::Component, Debug, Clone)]
 pub struct MeshRenderer {
     mesh: Mesh,
     material: Material,
+    shader: Shader,
 }
 
 impl MeshRenderer {
-    #[inline]
-    pub fn new(mesh: Mesh, material: Material) -> Self {
-        Self { mesh, material }
+    #[must_use]
+    pub const fn new(mesh: Mesh, material: Material, shader: Shader) -> Self {
+        Self {
+            mesh,
+            material,
+            shader,
+        }
     }
 }
 
 impl MeshRenderer {
     #[inline]
-    pub fn mesh(&self) -> &Mesh {
+    #[must_use]
+    pub const fn mesh(&self) -> &Mesh {
         &self.mesh
     }
 
     #[inline]
-    pub fn material(&self) -> &Material {
+    #[must_use]
+    pub const fn material(&self) -> &Material {
         &self.material
+    }
+
+    #[inline]
+    #[must_use]
+    pub const fn shader(&self) -> &Shader {
+        &self.shader
     }
 }

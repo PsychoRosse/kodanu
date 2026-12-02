@@ -4,6 +4,7 @@ pub struct RawObjectBindGroupLayout {
 }
 
 impl RawObjectBindGroupLayout {
+    #[must_use]
     pub fn new(device: &wgpu::Device) -> Self {
         let raw = device.create_bind_group_layout(&wgpu::BindGroupLayoutDescriptor {
             label: Some("Object Bind Group Layout"),
@@ -24,7 +25,9 @@ impl RawObjectBindGroupLayout {
 }
 
 impl RawObjectBindGroupLayout {
-    pub(crate) fn raw(&self) -> &wgpu::BindGroupLayout {
+    #[inline]
+    #[must_use]
+    pub(crate) const fn raw(&self) -> &wgpu::BindGroupLayout {
         &self.raw
     }
 }

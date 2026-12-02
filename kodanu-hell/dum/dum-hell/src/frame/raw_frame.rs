@@ -1,13 +1,10 @@
-use crate::{
-    DepthBufferTexture, DrawPassDescriptor, MultiSampleTexture, RawDrawPass, RawRenderPipeline,
-};
+use crate::{DepthBufferTexture, DrawPassDescriptor, MultiSampleTexture, RawDrawPass};
 
 #[derive(Debug)]
 pub struct RawFrame<'f> {
     output: wgpu::SurfaceTexture,
     view: wgpu::TextureView,
     encoder: wgpu::CommandEncoder,
-    pipeline: &'f RawRenderPipeline,
     depth: &'f DepthBufferTexture,
     msaa: &'f MultiSampleTexture,
     suboptimal: bool,
@@ -15,11 +12,10 @@ pub struct RawFrame<'f> {
 
 impl<'f> RawFrame<'f> {
     #[inline]
-    pub(crate) fn new(
+    pub(crate) const fn new(
         output: wgpu::SurfaceTexture,
         view: wgpu::TextureView,
         encoder: wgpu::CommandEncoder,
-        pipeline: &'f RawRenderPipeline,
         depth: &'f DepthBufferTexture,
         msaa: &'f MultiSampleTexture,
         suboptimal: bool,
@@ -28,7 +24,6 @@ impl<'f> RawFrame<'f> {
             output,
             view,
             encoder,
-            pipeline,
             depth,
             msaa,
             suboptimal,
@@ -38,7 +33,8 @@ impl<'f> RawFrame<'f> {
 
 impl<'f> RawFrame<'f> {
     #[inline]
-    pub fn is_suboptimal(&self) -> bool {
+    #[must_use]
+    pub const fn is_suboptimal(&self) -> bool {
         self.suboptimal
     }
 
@@ -73,12 +69,11 @@ impl<'f> RawFrame<'f> {
 
         let mut pass = RawDrawPass::new(inner);
 
-        pass.set_pipeline(&self.pipeline.raw());
-
         callback(&mut pass);
     }
 
     #[inline]
+    #[must_use]
     pub(crate) fn take_output_encoder(self) -> (wgpu::SurfaceTexture, wgpu::CommandEncoder) {
         let Self {
             output, encoder, ..

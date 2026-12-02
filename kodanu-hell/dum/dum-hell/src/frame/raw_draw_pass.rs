@@ -1,4 +1,4 @@
-use crate::{RawGpuCamera, RawGpuMaterial, RawGpuMesh, RawGpuModel};
+use crate::{RawGpuCamera, RawGpuMaterial, RawGpuMesh, RawGpuModel, RawRenderPipeline};
 
 #[derive(Debug)]
 pub struct RawDrawPass<'p> {
@@ -7,15 +7,15 @@ pub struct RawDrawPass<'p> {
 
 impl<'r> RawDrawPass<'r> {
     #[inline]
-    pub(crate) fn new(raw: wgpu::RenderPass<'r>) -> Self {
+    pub(crate) const fn new(raw: wgpu::RenderPass<'r>) -> Self {
         Self { raw }
     }
 }
 
 impl<'p> RawDrawPass<'p> {
     #[inline]
-    pub(crate) fn set_pipeline(&mut self, pipeline: &'p wgpu::RenderPipeline) {
-        self.raw.set_pipeline(pipeline);
+    pub fn set_pipeline(&mut self, pipeline: &RawRenderPipeline) {
+        self.raw.set_pipeline(pipeline.raw());
     }
 
     #[inline]

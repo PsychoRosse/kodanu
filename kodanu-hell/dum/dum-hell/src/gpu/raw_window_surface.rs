@@ -5,19 +5,24 @@ pub struct RawWindowSurface {
 }
 
 impl RawWindowSurface {
-    pub(crate) fn new(surface: wgpu::Surface<'static>, config: wgpu::SurfaceConfiguration) -> Self {
+    #[must_use]
+    pub(crate) const fn new(
+        surface: wgpu::Surface<'static>,
+        config: wgpu::SurfaceConfiguration,
+    ) -> Self {
         Self { surface, config }
     }
 }
 
 impl RawWindowSurface {
     #[inline]
+    #[must_use]
     pub(crate) fn _size(&self) -> plam::Extent {
         plam::Extent::clamped(self.config.width, self.config.height)
     }
 
     #[inline]
-    pub(crate) fn set_size(&mut self, size: plam::Extent) {
+    pub(crate) const fn set_size(&mut self, size: plam::Extent) {
         self.config.width = size.width();
         self.config.height = size.height();
     }
@@ -36,7 +41,14 @@ impl RawWindowSurface {
     }
 
     #[inline]
+    #[must_use]
     pub(crate) fn get_current_texture(&self) -> wgpu::CurrentSurfaceTexture {
         self.surface.get_current_texture()
+    }
+
+    #[inline]
+    #[must_use]
+    pub(crate) const fn config(&self) -> &wgpu::SurfaceConfiguration {
+        &self.config
     }
 }

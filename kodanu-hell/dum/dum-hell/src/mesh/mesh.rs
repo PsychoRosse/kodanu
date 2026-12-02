@@ -23,6 +23,7 @@ impl Default for Mesh {
 }
 
 impl Mesh {
+    #[must_use]
     pub const fn new(vertices: Vec<Vertex>, indices: Vec<u32>) -> Self {
         Self { vertices, indices }
     }
@@ -30,27 +31,32 @@ impl Mesh {
 
 impl Mesh {
     #[inline]
+    #[must_use]
     pub fn vertices(&self) -> &[Vertex] {
         &self.vertices
     }
 
     #[inline]
+    #[must_use]
     pub fn indices(&self) -> &[u32] {
         &self.indices
     }
 
     #[inline]
+    #[must_use]
     pub const fn vertex_count(&self) -> usize {
         self.vertices.len()
     }
 
     #[inline]
+    #[must_use]
     pub const fn index_count(&self) -> usize {
         self.indices.len()
     }
 }
 
 impl Mesh {
+    #[must_use]
     pub fn triangle_2d() -> Self {
         Mesh::new(
             vec![
@@ -62,6 +68,7 @@ impl Mesh {
         )
     }
 
+    #[must_use]
     pub fn quad() -> Self {
         Mesh::new(
             vec![
@@ -74,6 +81,7 @@ impl Mesh {
         )
     }
 
+    #[must_use]
     pub fn cube() -> Self {
         let vertices = vec![
             Vertex::new([-0.5, -0.5, 0.5], Self::FRONT_NORMAL, Self::FRONT_UV[0]),

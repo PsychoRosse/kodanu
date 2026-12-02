@@ -1,12 +1,10 @@
-use crate::{ActiveCamera, MainCamera, RenderItem, RenderQueue};
-
 use clama::{
     Commands, EventReader, Plugin, Query, Read, Registry, Res, ResMut, Stage, With, Write,
 };
 
 use dum::{
-    Camera, Color, DrawPassDescriptor, Material, Mesh, MeshRenderer, RawOrchestrator, Space,
-    Transform,
+    ActiveCamera, Camera, Color, DrawPassDescriptor, MainCamera, Material, Mesh, MeshRenderer,
+    RawOrchestrator, RenderItem, RenderQueue, Shader, Space, Transform,
 };
 
 use {
@@ -22,7 +20,9 @@ impl Plugin for RendererPlugin {
 
         registry
             .with_system(Stage::Startup, demo_scene_startup_system)
-            .with_system(Stage::Startup, camera_renderer_startup)
+            .with_system(Stage::Startup, camera_renderer_startup);
+
+        registry
             .with_system(Stage::Update, free_camera_move_system)
             .with_system(Stage::PreRender, update_render_target_system)
             .with_system(Stage::PreRender, render_queue_system)
@@ -31,19 +31,27 @@ impl Plugin for RendererPlugin {
 }
 
 fn demo_scene_startup_system(commands: Commands) {
-    commands.spawn((
-        Transform::default(),
-        MeshRenderer::new(Mesh::cube(), Material::new(Color::RED)),
-    ));
+    // commands.spawn((
+    //     Transform::default(),
+    //     MeshRenderer::new(
+    //         Mesh::cube(),
+    //         Material::new(Color::RED),
+    //         Shader::new(vertex, fragment),
+    //     ),
+    // ));
 
-    commands.spawn((
-        Transform::new(
-            Vec3::unchecked_new(0.0, 5.0, 0.0),
-            Quat::IDENTITY,
-            Vec3::ONE,
-        ),
-        MeshRenderer::new(Mesh::cube(), Material::new(Color::BLACK)),
-    ));
+    // commands.spawn((
+    //     Transform::new(
+    //         Vec3::unchecked_new(0.0, 5.0, 0.0),
+    //         Quat::IDENTITY,
+    //         Vec3::ONE,
+    //     ),
+    //     MeshRenderer::new(
+    //         Mesh::cube(),
+    //         Material::new(Color::BLACK),
+    //         Shader::new(vertex, fragment),
+    //     ),
+    // ));
 }
 
 fn camera_renderer_startup(commands: Commands, orcshest: Res<RawOrchestrator>) {
@@ -110,7 +118,7 @@ fn render_queue_system(
         queue.push(RenderItem::new(
             orcshest.create_gpu_mesh(mesh_renderer.mesh()),
             orcshest.create_gpu_model(transform.matrix()),
-            orcshest.create_gpu_material(mesh_renderer.material()),
+            orcshest.create_gpu_material(mesh_renderer.material(), mesh_renderer.shader()),
         ));
     }
 }
@@ -136,6 +144,8 @@ fn renderer_update_system(
                 pass.set_camera(camera.raw());
 
                 for item in queue.iter() {
+                    pass.set_pipeline(item.pipeline());
+
                     pass.draw(item.mesh(), item.material(), item.model());
                 }
             });

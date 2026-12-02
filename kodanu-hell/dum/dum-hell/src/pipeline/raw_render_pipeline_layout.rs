@@ -6,6 +6,7 @@ pub struct RawRenderPipelineLayout {
 }
 
 impl RawRenderPipelineLayout {
+    #[must_use]
     pub fn new(
         device: &wgpu::Device,
         global: &RawGlobalBindGroupLayout,
@@ -25,7 +26,7 @@ impl RawRenderPipelineLayout {
 impl RawRenderPipelineLayout {
     #[inline]
     #[must_use]
-    pub(crate) fn raw(&self) -> &wgpu::PipelineLayout {
+    pub(crate) const fn raw(&self) -> &wgpu::PipelineLayout {
         &self.raw
     }
 }

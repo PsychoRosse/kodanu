@@ -8,10 +8,11 @@ pub struct DepthBufferTexture {
 }
 
 impl DepthBufferTexture {
-    pub const FORMAT: wgpu::TextureFormat = wgpu::TextureFormat::Depth32Float;
+    pub(crate) const FORMAT: wgpu::TextureFormat = wgpu::TextureFormat::Depth32Float;
 }
 
 impl DepthBufferTexture {
+    #[must_use]
     pub(crate) fn new(device: &wgpu::Device, size: plam::Extent) -> Self {
         let texture = device.create_texture(&wgpu::TextureDescriptor {
             label: Some("Depth Buffer Texture"),
@@ -40,12 +41,14 @@ impl DepthBufferTexture {
 
 impl DepthBufferTexture {
     #[inline]
-    pub fn texture(&self) -> &wgpu::Texture {
+    #[must_use]
+    pub const fn texture(&self) -> &wgpu::Texture {
         &self.texture
     }
 
     #[inline]
-    pub fn view(&self) -> &wgpu::TextureView {
+    #[must_use]
+    pub const fn view(&self) -> &wgpu::TextureView {
         &self.view
     }
 

@@ -7,6 +7,7 @@ pub struct Vertex {
 }
 
 impl Vertex {
+    #[must_use]
     pub const fn new(position: [f32; 3], normal: [f32; 3], uv: [f32; 2]) -> Self {
         Self {
             position,
@@ -17,6 +18,7 @@ impl Vertex {
 }
 
 impl Vertex {
+    #[must_use]
     pub(crate) const fn layout<'v>() -> wgpu::VertexBufferLayout<'v> {
         const ATTRIBUTES: [wgpu::VertexAttribute; 3] = [
             wgpu::VertexAttribute {

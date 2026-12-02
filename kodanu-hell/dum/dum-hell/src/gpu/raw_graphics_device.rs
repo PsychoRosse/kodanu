@@ -1,4 +1,6 @@
-use crate::{Material, Mesh, RawGpuCamera, RawGpuMaterial, RawGpuMesh, RawGpuModel, RawShader};
+use crate::{
+    Material, Mesh, RawGpuCamera, RawGpuMaterial, RawGpuMesh, RawGpuModel, RawShader, Shader,
+};
 
 #[derive(Debug)]
 pub struct RawGraphicsDevice {
@@ -7,18 +9,20 @@ pub struct RawGraphicsDevice {
 }
 
 impl RawGraphicsDevice {
-    pub(crate) fn new(device: wgpu::Device, queue: wgpu::Queue) -> Self {
+    pub(crate) const fn new(device: wgpu::Device, queue: wgpu::Queue) -> Self {
         Self { device, queue }
     }
 }
 
 impl RawGraphicsDevice {
     #[inline]
-    pub(crate) fn get(&self) -> &wgpu::Device {
+    #[must_use]
+    pub(crate) const fn get(&self) -> &wgpu::Device {
         &self.device
     }
 
     #[inline]
+    #[must_use]
     pub(crate) fn create_encoder(&self) -> wgpu::CommandEncoder {
         self.device
             .create_command_encoder(&wgpu::CommandEncoderDescriptor::default())
@@ -41,11 +45,13 @@ impl RawGraphicsDevice {
     }
 
     #[inline]
+    #[must_use]
     pub fn create_gpu_mesh(&self, mesh: &Mesh) -> RawGpuMesh {
         RawGpuMesh::new(&self.device, mesh)
     }
 
     #[inline]
+    #[must_use]
     pub fn create_gpu_model(
         &self,
         model: plam::Mat4,
@@ -55,15 +61,18 @@ impl RawGraphicsDevice {
     }
 
     #[inline]
+    #[must_use]
     pub fn create_gpu_material(
         &self,
+        config: &wgpu::SurfaceConfiguration,
         material: &Material,
-        material_bind_group_layout: &wgpu::BindGroupLayout,
+        shader: &Shader,
     ) -> RawGpuMaterial {
-        RawGpuMaterial::new(&self.device, material_bind_group_layout, material)
+        RawGpuMaterial::new(&self.device, config, material, shader)
     }
 
     #[inline]
+    #[must_use]
     pub fn create_gpu_camera(
         &self,
         mat4: plam::Mat4,
@@ -73,6 +82,7 @@ impl RawGraphicsDevice {
     }
 
     #[inline]
+    #[must_use]
     pub fn create_shader(&self, label: Option<&str>, source: &str) -> RawShader {
         let shader = self
             .device

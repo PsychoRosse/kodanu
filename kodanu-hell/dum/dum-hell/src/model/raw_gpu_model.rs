@@ -10,6 +10,7 @@ pub struct RawGpuModel {
 
 impl RawGpuModel {
     #[inline]
+    #[must_use]
     pub(crate) fn new(
         device: &wgpu::Device,
         layout: &wgpu::BindGroupLayout,
@@ -36,12 +37,14 @@ impl RawGpuModel {
 
 impl RawGpuModel {
     #[inline]
-    pub(crate) fn _buffer(&self) -> &wgpu::Buffer {
+    #[must_use]
+    pub(crate) const fn _buffer(&self) -> &wgpu::Buffer {
         &self.buffer
     }
 
     #[inline]
-    pub(crate) fn bind_group(&self) -> &wgpu::BindGroup {
+    #[must_use]
+    pub(crate) const fn bind_group(&self) -> &wgpu::BindGroup {
         &self.bind_group
     }
 

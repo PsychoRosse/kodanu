@@ -7,7 +7,7 @@ pub struct RenderTarget {
 }
 
 impl RenderTarget {
-    pub fn new(depth: DepthBufferTexture, msaa: MultiSampleTexture) -> Self {
+    pub const fn new(depth: DepthBufferTexture, msaa: MultiSampleTexture) -> Self {
         Self { depth, msaa }
     }
 }
@@ -20,12 +20,14 @@ impl RenderTarget {
     }
 
     #[inline]
-    pub fn depth(&self) -> &DepthBufferTexture {
+    #[must_use]
+    pub const fn depth(&self) -> &DepthBufferTexture {
         &self.depth
     }
 
     #[inline]
-    pub fn msaa(&self) -> &MultiSampleTexture {
+    #[must_use]
+    pub const fn msaa(&self) -> &MultiSampleTexture {
         &self.msaa
     }
 }

@@ -33,19 +33,19 @@ impl Transform {
 impl Transform {
     #[inline]
     #[must_use]
-    pub fn from_position(position: plam::Vec3) -> Self {
+    pub const fn from_position(position: plam::Vec3) -> Self {
         Self::new(position, plam::Quat::IDENTITY, plam::Vec3::ONE)
     }
 
     #[inline]
     #[must_use]
-    pub fn from_rotation(rotation: plam::Quat) -> Self {
+    pub const fn from_rotation(rotation: plam::Quat) -> Self {
         Self::new(plam::Vec3::ZERO, rotation, plam::Vec3::ONE)
     }
 
     #[inline]
     #[must_use]
-    pub fn from_scale(scale: plam::Vec3) -> Self {
+    pub const fn from_scale(scale: plam::Vec3) -> Self {
         Self::new(plam::Vec3::ZERO, plam::Quat::IDENTITY, scale)
     }
 
@@ -65,32 +65,35 @@ impl Transform {
     }
 
     #[inline]
-    pub fn set_position(&mut self, position: plam::Vec3) {
+    pub const fn set_position(&mut self, position: plam::Vec3) {
         self.position = position;
     }
 
     #[inline]
-    pub fn set_rotation(&mut self, rotation: plam::Quat) {
+    pub const fn set_rotation(&mut self, rotation: plam::Quat) {
         self.rotation = rotation;
     }
 
     #[inline]
-    pub fn set_scale(&mut self, scale: plam::Vec3) {
+    pub const fn set_scale(&mut self, scale: plam::Vec3) {
         self.scale = scale;
     }
 
     #[inline]
-    pub fn position(&self) -> plam::Vec3 {
+    #[must_use]
+    pub const fn position(&self) -> plam::Vec3 {
         self.position
     }
 
     #[inline]
-    pub fn rotation(&self) -> plam::Quat {
+    #[must_use]
+    pub const fn rotation(&self) -> plam::Quat {
         self.rotation
     }
 
     #[inline]
-    pub fn scale(&self) -> plam::Vec3 {
+    #[must_use]
+    pub const fn scale(&self) -> plam::Vec3 {
         self.scale
     }
 
@@ -102,45 +105,49 @@ impl Transform {
 
     #[inline]
     #[must_use]
-    pub fn forward(&self) -> plam::Vec3 {
-        self.rotation * plam::Vec3::FORWARD
+    pub const fn forward(&self) -> plam::Vec3 {
+        self.rotation.unchecked_mul_vec3(plam::Vec3::FORWARD)
     }
 
     #[inline]
     #[must_use]
-    pub fn backward(&self) -> plam::Vec3 {
-        self.rotation * plam::Vec3::BACKWARD
+    pub const fn backward(&self) -> plam::Vec3 {
+        self.rotation.unchecked_mul_vec3(plam::Vec3::BACKWARD)
     }
 
     #[inline]
     #[must_use]
-    pub fn right(&self) -> plam::Vec3 {
-        self.rotation * plam::Vec3::RIGHT
+    pub const fn right(&self) -> plam::Vec3 {
+        self.rotation.unchecked_mul_vec3(plam::Vec3::RIGHT)
     }
 
     #[inline]
     #[must_use]
-    pub fn left(&self) -> plam::Vec3 {
-        self.rotation * plam::Vec3::LEFT
+    pub const fn left(&self) -> plam::Vec3 {
+        self.rotation.unchecked_mul_vec3(plam::Vec3::LEFT)
     }
 
     #[inline]
     #[must_use]
-    pub fn up(&self) -> plam::Vec3 {
-        self.rotation * plam::Vec3::UP
+    pub const fn up(&self) -> plam::Vec3 {
+        self.rotation.unchecked_mul_vec3(plam::Vec3::UP)
     }
 
     #[inline]
     #[must_use]
-    pub fn down(&self) -> plam::Vec3 {
-        self.rotation * plam::Vec3::DOWN
+    pub const fn down(&self) -> plam::Vec3 {
+        self.rotation.unchecked_mul_vec3(plam::Vec3::DOWN)
     }
 
     #[inline]
-    pub fn translate(&mut self, translation: plam::Vec3, space: Space) {
+    pub const fn translate(&mut self, translation: plam::Vec3, space: Space) {
         match space {
-            Space::Global => self.position += translation,
-            Space::Local => self.position += self.rotation * translation,
+            Space::Global => self.position = self.position.unchecked_add(translation),
+            Space::Local => {
+                self.position = self
+                    .position
+                    .unchecked_add(self.rotation.unchecked_mul_vec3(translation))
+            }
         }
     }
 

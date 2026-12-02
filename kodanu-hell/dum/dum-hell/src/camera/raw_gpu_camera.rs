@@ -10,6 +10,7 @@ pub struct RawGpuCamera {
 
 impl RawGpuCamera {
     #[inline]
+    #[must_use]
     pub(crate) fn new(
         device: &wgpu::Device,
         layout: &wgpu::BindGroupLayout,
@@ -36,12 +37,14 @@ impl RawGpuCamera {
 
 impl RawGpuCamera {
     #[inline]
-    pub fn buffer(&self) -> &wgpu::Buffer {
+    #[must_use]
+    pub const fn buffer(&self) -> &wgpu::Buffer {
         &self.buffer
     }
 
     #[inline]
-    pub fn bind_group(&self) -> &wgpu::BindGroup {
+    #[must_use]
+    pub const fn bind_group(&self) -> &wgpu::BindGroup {
         &self.bind_group
     }
 

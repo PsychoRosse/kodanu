@@ -13,11 +13,13 @@ impl Material {
 
 impl Material {
     #[inline]
+    #[must_use]
     pub const fn color(&self) -> Color {
         self.color
     }
 
     #[inline]
+    #[must_use]
     pub const fn color_value(&self) -> [f32; 4] {
         self.color.value()
     }

@@ -2,7 +2,7 @@ use crate::{
     DepthBufferTexture, FrameError, Material, Mesh, MultiSampleTexture, OrchestratorError,
     RawAdapter, RawFrame, RawGlobalBindGroupLayout, RawGpuCamera, RawGpuInstance, RawGpuMaterial,
     RawGpuMesh, RawGpuModel, RawGraphicsDevice, RawMaterialBindGroupLayout,
-    RawObjectBindGroupLayout, RawRenderPipeline, RawShader, RawWindowSurface, RenderTarget,
+    RawObjectBindGroupLayout, RawShader, RawWindowSurface, RenderTarget, Shader,
 };
 
 #[derive(clama::Resource)]
@@ -11,8 +11,10 @@ pub struct RawOrchestrator {
     _instance: RawGpuInstance,
     _adapter: RawAdapter,
     device: RawGraphicsDevice,
-    pipeline: RawRenderPipeline,
     target: RenderTarget,
+    global: RawGlobalBindGroupLayout,
+    _material: RawMaterialBindGroupLayout,
+    object: RawObjectBindGroupLayout,
 }
 
 impl RawOrchestrator {
@@ -84,7 +86,6 @@ impl RawOrchestrator {
         let global = RawGlobalBindGroupLayout::new(&device);
         let material = RawMaterialBindGroupLayout::new(&device);
         let object = RawObjectBindGroupLayout::new(&device);
-        let pipeline = RawRenderPipeline::new(&device, &config, global, material, object);
 
         let instance = RawGpuInstance::new(instance);
         let adapter = RawAdapter::new(adapter);
@@ -96,7 +97,9 @@ impl RawOrchestrator {
             _instance: instance,
             _adapter: adapter,
             device,
-            pipeline,
+            global,
+            _material: material,
+            object,
             target,
         })
     }
@@ -118,7 +121,7 @@ impl RawOrchestrator {
     }
 
     #[inline]
-    pub fn device(&self) -> &RawGraphicsDevice {
+    pub const fn device(&self) -> &RawGraphicsDevice {
         &self.device
     }
 
@@ -156,7 +159,6 @@ impl RawOrchestrator {
             output,
             view,
             encoder,
-            &self.pipeline,
             &self.target.depth(),
             &self.target.msaa(),
             suboptimal,
@@ -199,19 +201,17 @@ impl RawOrchestrator {
 
     #[inline]
     pub fn create_gpu_model(&self, mat4: plam::Mat4) -> RawGpuModel {
-        self.device
-            .create_gpu_model(mat4, &self.pipeline.object_layout())
+        self.device.create_gpu_model(mat4, &self.object.raw())
     }
 
     #[inline]
-    pub fn create_gpu_material(&self, material: &Material) -> RawGpuMaterial {
+    pub fn create_gpu_material(&self, material: &Material, shader: &Shader) -> RawGpuMaterial {
         self.device
-            .create_gpu_material(material, &self.pipeline.material_layout())
+            .create_gpu_material(&self.surface.config(), material, shader)
     }
 
     #[inline]
     pub fn create_gpu_camera(&self, mat4: plam::Mat4) -> RawGpuCamera {
-        self.device
-            .create_gpu_camera(mat4, &self.pipeline.global_layout())
+        self.device.create_gpu_camera(mat4, &self.global.raw())
     }
 }

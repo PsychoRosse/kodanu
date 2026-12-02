@@ -4,7 +4,8 @@ pub struct RawAdapter {
 }
 
 impl RawAdapter {
-    pub(crate) fn new(_adapter: wgpu::Adapter) -> Self {
+    #[must_use]
+    pub(crate) const fn new(_adapter: wgpu::Adapter) -> Self {
         Self { _adapter }
     }
 }

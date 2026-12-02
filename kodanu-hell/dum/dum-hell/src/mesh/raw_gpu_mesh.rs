@@ -11,6 +11,7 @@ pub struct RawGpuMesh {
 
 impl RawGpuMesh {
     #[inline]
+    #[must_use]
     pub fn new(device: &wgpu::Device, mesh: &Mesh) -> Self {
         let vertex_buffer = device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
             label: Some("Vertex Buffer"),
@@ -36,17 +37,20 @@ impl RawGpuMesh {
 
 impl RawGpuMesh {
     #[inline]
-    pub fn vertex_buffer(&self) -> &wgpu::Buffer {
+    #[must_use]
+    pub const fn vertex_buffer(&self) -> &wgpu::Buffer {
         &self.vertex_buffer
     }
 
     #[inline]
-    pub fn index_buffer(&self) -> &wgpu::Buffer {
+    #[must_use]
+    pub const fn index_buffer(&self) -> &wgpu::Buffer {
         &self.index_buffer
     }
 
     #[inline]
-    pub fn index_count(&self) -> u32 {
+    #[must_use]
+    pub const fn index_count(&self) -> u32 {
         self.index_count
     }
 

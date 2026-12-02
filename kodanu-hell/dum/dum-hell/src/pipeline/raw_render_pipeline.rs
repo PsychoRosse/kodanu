@@ -6,30 +6,33 @@ use crate::{
 #[derive(Debug)]
 pub struct RawRenderPipeline {
     pipeline: RawGraphicsipeline,
-    global_layout: RawGlobalBindGroupLayout,
-    material_layout: RawMaterialBindGroupLayout,
-    object_layout: RawObjectBindGroupLayout,
+    global: RawGlobalBindGroupLayout,
+    material: RawMaterialBindGroupLayout,
+    object: RawObjectBindGroupLayout,
 }
 
 impl RawRenderPipeline {
+    #[must_use]
     pub fn new(
         device: &wgpu::Device,
         config: &wgpu::SurfaceConfiguration,
-        global_layout: RawGlobalBindGroupLayout,
-        material_layout: RawMaterialBindGroupLayout,
-        object_layout: RawObjectBindGroupLayout,
+        vertex_source: &str,
+        fragment_source: &str,
     ) -> Self {
-        let layout =
-            RawRenderPipelineLayout::new(&device, &global_layout, &material_layout, &object_layout);
+        let global = RawGlobalBindGroupLayout::new(device);
+        let material = RawMaterialBindGroupLayout::new(device);
+        let object = RawObjectBindGroupLayout::new(device);
+
+        let layout = RawRenderPipelineLayout::new(&device, &global, &material, &object);
 
         let vertex = device.create_shader_module(wgpu::ShaderModuleDescriptor {
             label: Some("Vertex Shader"),
-            source: wgpu::ShaderSource::Wgsl(include_str!("../wgsl/vertex.wgsl").into()),
+            source: wgpu::ShaderSource::Wgsl(vertex_source.into()),
         });
 
         let fragment = device.create_shader_module(wgpu::ShaderModuleDescriptor {
             label: Some("Fragment Shader"),
-            source: wgpu::ShaderSource::Wgsl(include_str!("../wgsl/fragment.wgsl").into()),
+            source: wgpu::ShaderSource::Wgsl(fragment_source.into()),
         });
 
         let pipeline = device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
@@ -77,31 +80,35 @@ impl RawRenderPipeline {
 
         Self {
             pipeline,
-            global_layout,
-            material_layout,
-            object_layout,
+            global,
+            material,
+            object,
         }
     }
 }
 
 impl RawRenderPipeline {
     #[inline]
-    pub fn raw(&self) -> &wgpu::RenderPipeline {
+    #[must_use]
+    pub const fn raw(&self) -> &wgpu::RenderPipeline {
         &self.pipeline.raw()
     }
 
     #[inline]
-    pub fn global_layout(&self) -> &wgpu::BindGroupLayout {
-        &self.global_layout.raw()
+    #[must_use]
+    pub const fn global_layout(&self) -> &wgpu::BindGroupLayout {
+        &self.global.raw()
     }
 
     #[inline]
-    pub fn material_layout(&self) -> &wgpu::BindGroupLayout {
-        &self.material_layout.raw()
+    #[must_use]
+    pub const fn material_layout(&self) -> &wgpu::BindGroupLayout {
+        &self.material.raw()
     }
 
     #[inline]
-    pub fn object_layout(&self) -> &wgpu::BindGroupLayout {
-        &self.object_layout.raw()
+    #[must_use]
+    pub const fn object_layout(&self) -> &wgpu::BindGroupLayout {
+        &self.object.raw()
     }
 }

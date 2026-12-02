@@ -11,6 +11,7 @@ impl MultiSampleTexture {
 }
 
 impl MultiSampleTexture {
+    #[must_use]
     pub(crate) fn new(
         device: &wgpu::Device,
         size: plam::Extent,
@@ -53,7 +54,8 @@ impl MultiSampleTexture {
     }
 
     #[inline]
-    pub(crate) fn view(&self) -> &wgpu::TextureView {
+    #[must_use]
+    pub(crate) const fn view(&self) -> &wgpu::TextureView {
         &self.view
     }
 }
