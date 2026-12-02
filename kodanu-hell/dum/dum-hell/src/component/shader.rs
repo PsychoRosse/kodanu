@@ -1,16 +1,13 @@
 #[derive(Debug, Clone)]
 pub struct Shader {
-    vertex: String,
-    fragment: String,
+    vertex: &'static str,
+    fragment: &'static str,
 }
 
 impl Shader {
     #[must_use]
-    pub fn new(vertex: &str, fragment: &str) -> Self {
-        Self {
-            vertex: String::from(vertex),
-            fragment: String::from(fragment),
-        }
+    pub fn new(vertex: &'static str, fragment: &'static str) -> Self {
+        Self { vertex, fragment }
     }
 }
 

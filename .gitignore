@@ -3,5 +3,6 @@
 .idea/
 .vscode/
 .qwen/
+.mimocode/
 
 AGENT.md
