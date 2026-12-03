@@ -1,6 +1,6 @@
 use crate::{MouseScrollDelta, MouseScrollDeltaError};
 
-#[derive(clama::Event, Debug, Clone, Copy, PartialEq, serde::Serialize, serde::Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum MouseScroll {
     Lines(MouseScrollDelta),
     Pixels(MouseScrollDelta),

@@ -1,6 +1,6 @@
 use crate::MouseScrollDeltaError;
 
-#[derive(clama::Event, Default, Debug, Clone, Copy, PartialEq)]
+#[derive(Default, Debug, Clone, Copy, PartialEq)]
 pub struct MouseScrollDelta {
     pub(crate) x: f32,
     pub(crate) y: f32,

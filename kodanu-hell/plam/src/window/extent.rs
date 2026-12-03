@@ -1,6 +1,6 @@
 use serde::ser::SerializeStruct;
 
-#[derive(clama::Event, Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Extent {
     pub(crate) width: std::num::NonZeroU32,
     pub(crate) height: std::num::NonZeroU32,

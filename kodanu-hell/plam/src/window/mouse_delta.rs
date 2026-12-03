@@ -1,6 +1,6 @@
 use crate::MouseDeltaError;
 
-#[derive(clama::Event, Default, Debug, Clone, Copy, PartialEq)]
+#[derive(Default, Debug, Clone, Copy, PartialEq)]
 pub struct MouseDelta {
     pub(crate) x: f32,
     pub(crate) y: f32,

@@ -2,7 +2,7 @@ use winit::{dpi, window};
 
 #[derive(Debug, Clone)]
 pub struct WindowAttributes {
-    title: String,
+    title: &'static str,
     size: plam::Extent,
     min_size: plam::Extent,
     maximized: bool,
@@ -12,7 +12,7 @@ pub struct WindowAttributes {
 impl Default for WindowAttributes {
     fn default() -> Self {
         Self {
-            title: String::from("Engine"),
+            title: "Engine",
             size: plam::Extent::default(),
             min_size: plam::Extent::default(),
             maximized: false,
@@ -22,8 +22,8 @@ impl Default for WindowAttributes {
 }
 
 impl WindowAttributes {
-    pub fn with_title(mut self, title: &str) -> Self {
-        self.title = title.to_string();
+    pub fn with_title(mut self, title: &'static str) -> Self {
+        self.title = title;
         self
     }
 
@@ -55,7 +55,7 @@ impl WindowAttributes {
             dpi::PhysicalSize::new(attributes.min_size.width(), attributes.min_size.height());
 
         window::WindowAttributes::default()
-            .with_title(&attributes.title)
+            .with_title(attributes.title)
             .with_surface_size(surface_size)
             .with_min_surface_size(min_surface_size)
             .with_maximized(attributes.maximized)
