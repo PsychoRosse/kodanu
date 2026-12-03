@@ -3,7 +3,7 @@ use crate::{Component, ComponentStorage, ComponentStorageError, SparseSet, Tick}
 use {std::any::TypeId, std::collections::HashMap};
 
 #[derive(Default)]
-pub(crate) struct ComponentRegistry {
+pub struct ComponentRegistry {
     storages: HashMap<TypeId, Box<dyn ComponentStorage>>,
 }
 

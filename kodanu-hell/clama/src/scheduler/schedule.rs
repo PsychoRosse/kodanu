@@ -1,7 +1,7 @@
 use crate::{System, WorldCell};
 
 #[derive(Default)]
-pub(crate) struct Schedule {
+pub struct Schedule {
     systems: Vec<Box<dyn System>>,
 }
 

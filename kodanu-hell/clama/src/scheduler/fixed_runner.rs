@@ -1,5 +1,5 @@
 #[derive(Debug)]
-pub(crate) struct FixedRunner {
+pub struct FixedRunner {
     time_step: f32,
     accumulator: f32,
     max_steps: usize,

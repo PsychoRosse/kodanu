@@ -1,7 +1,7 @@
 use crate::{Entity, EntityError};
 
 #[derive(Default)]
-pub(crate) struct EntityAllocator {
+pub struct EntityAllocator {
     free: Vec<u32>,
     generation: Vec<u32>,
 }

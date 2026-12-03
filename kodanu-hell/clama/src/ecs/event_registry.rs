@@ -3,7 +3,7 @@ use crate::{Event, EventBuffer, EventStorage};
 use {std::any::TypeId, std::collections::HashMap};
 
 #[derive(Default)]
-pub(crate) struct EventRegistry {
+pub struct EventRegistry {
     events: HashMap<TypeId, Box<dyn EventStorage>>,
 }
 
